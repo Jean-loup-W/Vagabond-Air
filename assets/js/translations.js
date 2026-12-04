@@ -701,13 +701,23 @@ const AVENTURE_CELLE = {
  * 5) PAGE « À PROPOS »  (propos.html)
  * ============================================================ */
 const A_PROPOS = {
-    "Vagabond'air est un projet qui vous invite à explorer les villages avec pour le moment le parcours de": "Vagabond'air is a project that invites you to explore villages, for now with the adventure in",
+    "Ce jeu vous est proposé et réalisé par William, 12 ans.": "This game is offered and created by William, 12 years old.",
+    "Vagabond'air est un projet qui vous invite à explorer les villages, avec pour le moment le parcours de": "Vagabond'air is a project that invites you to explore villages, for now with the adventure in",
+    "Vivonne": "Vivonne",
+    "et celui de": "and",
+    "Celle-Lévescault": "Celle-Lévescault",
+    "Remerciements :": "Acknowledgements:",
     "Je remercie": "I thank",
     "la commune de Vivonne": "the municipality of Vivonne",
-    "et Mme la maire pour avoir assuré la communication du projet.": "and Madam Mayor for taking care of the communication of the project.",
-    "La suite de vagabond'air ?": "What's next for Vagabond'air?",
-    "Vagabond'air est un projet en cours de développement. Il y aura d'autres parcours à explorer dans Vivonne et aux alentours dans le futur.": "Vagabond'air is a project under development. There will be other adventures to explore in Vivonne and the surrounding area in the future.",
-
+    "et Madame la maire pour avoir assuré la communication du projet.": "and Madam Mayor for taking care of the communication of the project.",
+    "On en parle localement :": "In the local news:",
+    "Un grand merci également à": "A big thank you also to",
+    "pour avoir consacré un article à la création du parcours gratuit de Vivonne.": "for devoting an article to the creation of the free Vivonne trail.",
+    "Lire l'article sur le site du journal →": "Read the article on the newspaper's website →",
+    "La suite de Vagabond'air ?": "What's next for Vagabond'air?",
+    "Vagabond'air est un projet en cours de développement. De nouveaux parcours à explorer dans Vivonne et aux alentours verront le jour dans le futur !": "Vagabond'air is a project under development. New routes to explore in Vivonne and the surrounding area will be created in the future!",
+    "Accueil": "Home",
+    "Mentions légales": "Legal notice"
 };
 
 /* ============================================================
@@ -814,9 +824,10 @@ const Legal = {
     "Télécharger le parcours GPX": "Download the GPX route",
     "Mentions légales": "Legal notice",
     "Mentions Légales": "Legal notice",
+    "Dernière mise à jour : 4 décembre 2026": "Last updated: December 4, 2026",
     "1. Éditeur du site": "1. Site publisher",
     "Le site **Vagabond'air** est un projet indépendant de découverte et de mise en valeur du patrimoine local, développé et édité à titre strictement personnel.": "The **Vagabond'air** site is an independent project for discovering and showcasing local heritage, developed and published on a strictly personal basis.",
-    "**Contact e-mail :** vagabondaircontact@gmail.com": "**Email contact:** vagabondaircontact@gmail.com",
+    "Contact e-mail :": "Email contact:",
     "2. Hébergement": "2. Hosting",
     "Le site est hébergé par la société :": "The site is hosted by:",
     "Vercel Inc.": "Vercel Inc.",
@@ -825,7 +836,16 @@ const Legal = {
     "3. Propriété intellectuelle": "3. Intellectual property",
     "L'ensemble des contenus présents sur ce site (textes, graphismes, logos, illustrations, parcours et badges) est protégé par les lois en vigueur sur la propriété intellectuelle. Toute reproduction, distribution ou utilisation sans autorisation préalable est interdite.": "All content on this site (texts, graphics, logos, illustrations, trails, and badges) is protected by current intellectual property laws. Any reproduction, distribution, or use without prior authorization is prohibited.",
     "4. Données personnelles": "4. Personal data",
-    "Aucune donnée personnelle commerciale n'est collectée ou revendue via ce site. Les signalements de bugs et commentaires transitent de manière sécurisée sans exploitation marketing.": "No commercial personal data is collected or resold via this site. Bug reports and comments are transmitted securely without marketing exploitation."
+    "Les formulaires de commentaire et de signalement de bug peuvent recueillir un pseudo, un message et, si vous le souhaitez, une adresse e-mail (facultative). Ces informations servent uniquement à lire vos retours et, si vous avez laissé votre e-mail, à vous envoyer une réponse ou un remerciement. Elles ne sont ni revendues ni utilisées à des fins commerciales.": "Comment and bug report forms may collect a username, a message, and, if you wish, an email address (optional). This information is used solely to read your feedback and, if you left your email, to send you a reply or a thank-you note. They are neither resold nor used for commercial purposes.",
+    "Votre adresse e-mail n'est pas conservée sur le site Vagabond'air : seul le pseudo y est stocké. Les messages transitent par le service Web3Forms, puis sont reçus sur une messagerie Gmail (Google).": "Your email address is not stored on the Vagabond'air site: only the username is stored there. Messages are transmitted via the Web3Forms service and then received in a Gmail inbox (Google).",
+    "5. Données techniques et stockage local": "5. Technical data and local storage",
+    "Ce site n'utilisant pas de cookies publicitaires, il s'appuie uniquement sur le stockage local de votre navigateur pour faire fonctionner vos parcours. Ces données restent strictement sur votre appareil et ne nous sont jamais envoyées.": "As this site does not use advertising cookies, it relies solely on your browser's local storage to make your routes work. This data remains strictly on your device and is never sent to us.",
+    "Si vous souhaitez faire table rase et vider votre local storage, vous pouvez à tout moment ": "If you wish to wipe the slate clean and clear your local storage, you can at any time ",
+    "cliquer ici pour effacer définitivement l'intégralité de vos données enregistrées": "click here to permanently delete all your saved data",
+    "Pour en savoir plus sur la gestion des données de navigation, vous pouvez consulter le site officiel de la ": "To learn more about managing browsing data, you can consult the official website of the ",
+    "CNIL": "CNIL",
+    "&copy; Vagabond'air 2026": "&copy; Vagabond'air 2026",
+    "Retour à l'accueil": "Back to home page"
 };
 
 /* ============================================================
