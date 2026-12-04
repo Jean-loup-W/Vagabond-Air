@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /propos.html
 Disallow: /mentions-legales.html
 Disallow: /vivonne/aventure.html
 Disallow: /celle-levescault/aventure.html
