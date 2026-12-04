@@ -1,6 +1,4 @@
-/* =========================================
-   1. BASES ET TYPOGRAPHIE
-   ========================================= */
+/* BASES : apparence générale du document et réglages par défaut du texte. */
 body {
     text-align: center;
     color: #333;
@@ -11,7 +9,7 @@ body {
     font-family: sans-serif;
 }
 
-/* Fonds d'écran thématiques */
+/* Fonds thématiques : chaque classe choisit une image différente, centrée et fixe pendant le défilement. */
 body.bg-1 {
     background-image: url('https://www.de-plume-en-plume.fr/uploads/images/sources/8595a4873c7ac5cbfa62adbd746aa0ce8890059a.png');
     background-size: cover;
@@ -19,14 +17,14 @@ body.bg-1 {
     background-attachment: fixed;
 }
 
+/* Variante de fond numéro 2. */
 body.bg-2 {
     background-image: url('https://www.de-plume-en-plume.fr/uploads/images/sources/f89b46b0d271a8227544406e20533cb72332ff8c.png');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
 }
-
-
+/* Variante de fond numéro 3. */
 body.bg-3 {
     background-image: url('https://www.de-plume-en-plume.fr/uploads/images/sources/75390f66872177cd0d724b353d598c76347f1242.png');
     background-size: cover;
@@ -34,6 +32,7 @@ body.bg-3 {
     background-attachment: fixed;
 }
 
+/* Variante de fond numéro 4. */
 body.bg-4 {
     background-image: url('https://www.de-plume-en-plume.fr/uploads/images/sources/5859764cdbbfef714a0d1f7f0f6f3d7dc3f5ee25.png');
     background-size: cover;
@@ -42,13 +41,14 @@ body.bg-4 {
 }
 
 
-
+/* Titre principal : espacement supérieur, couleur et taille relative au texte de base. */
 h1 {
     margin-top: 20px;
     color: #2c3e50;
     font-size: 2.2em;
 }
 
+/* Classes utilitaires pour agrandir certains textes. */
 .taille25px {
     font-size: 25px;
 }
@@ -57,41 +57,41 @@ h1 {
     font-size: 35px;
 }
 
+/* Mise en évidence du bloc d'informations importantes. */
 #Informations_importantes {
     font-size: 25px;
     color: #d62815;
     font-weight: bold;
 }
 
+/* Style des noms de personnages affichés dans le contenu. */
 .nom-perso {
     font-weight: bold;
     color: #2c3e50;
 }
 
-/* =========================================
-   2. LOGOS (Style par défaut / Ordinateur)
-   ========================================= */
+/* LOGOS : tailles et positionnement par défaut, principalement pour les grands écrans. */
 
-/* Logo Accueil : Très grand et centré */
+/* Logo de la page d'accueil, centré et limité en largeur. */
 .logo-accueil {
     display: block;
     margin: 20px auto;
     width: 100%;
-    max-width: 425px; /* Agrandit sur ordi */
+    max-width: 425px; /* Largeur maximale sur ordinateur. */
     height: auto;
 }
 
-/* Logo Jeu/Infos : Placé en haut à gauche */
+/* Logo des pages de jeu et d'informations, placé en haut à gauche. */
 .logo-jeu {
     position: absolute;
     top: 20px;
     left: 20px;
-    width: 220px; /* Agrandit sur ordi */
+    width: 220px; /* Largeur prévue pour l'affichage sur ordinateur. */
     height: auto;
     z-index: 10;
 }
 
-/* Logo de la ville de Vivonne */
+/* Logo de la ville de Vivonne, affiché au-dessus du contenu associé. */
 .logo-ville {
     display: block;
     margin: 40px auto 20px auto;
@@ -99,9 +99,7 @@ h1 {
     height: auto;
 }
 
-/* =========================================
-   3. ÉTAPES DU JEU ET FORMULAIRES
-   ========================================= */
+/* ÉTAPES DU JEU : une étape est masquée par défaut et présentée dans un panneau. */
 .etape {
     display: none; 
     background: rgb(243, 236, 203);
@@ -116,17 +114,20 @@ h1 {
     display: block;
 }
 
-/* Zone de saisie des réponses */
+/* La classe active rend visible l'étape ou le composant qui la porte. */
+
+/* Zone entourant les champs où le joueur saisit ses réponses. */
 .zone-reponse {
     margin: 25px 0;
     font-weight: bold;
 }
 
+/* Apparence commune des champs de saisie, y compris les champs hors formulaire dédié. */
 input {
     padding: 12px;
     border-radius: 8px;
     border: 2px solid #ccc;
-    width: 180px; /* Taille fixe pour laisser de la place à l'info */
+    width: 180px; /* Largeur réservée au champ sur les écrans standards. */
     margin: 10px;
     font-size: 16px;
     outline: none;
@@ -136,7 +137,7 @@ input:focus {
     border-color: #4CAF50;
 }
 
-/* Petit texte d'exemple à côté de l'input */
+/* Petit indice affiché à côté du champ de réponse. */
 #info-reponse {
     font-size: 0.85em;
     color: #666;
@@ -146,6 +147,7 @@ input:focus {
     margin-left: 5px;
 }
 
+/* Message indiquant l'état ou les consignes de sauvegarde d'une partie. */
 .info-sauvegarde {
     margin: 5px 0 15px;
     color: #666;
@@ -153,9 +155,7 @@ input:focus {
     font-style: italic;
 }
 
-/* =========================================
-   4. BOUTONS
-   ========================================= */
+/* BOUTONS : style partagé par les boutons et les liens présentés comme des boutons. */
 button, a.btn-link {
     background-color: #4CAF50;
     color: white;
@@ -169,17 +169,20 @@ button, a.btn-link {
     transition: transform 0.2s, background-color 0.2s;
 }
 
+/* Transforme le lien en élément pouvant recevoir le même espacement qu'un bouton. */
 a.btn-link {
     display: inline-block;
     text-decoration: none;
     color: white;
 }
 
+/* Retour visuel au survol des boutons et liens-boutons. */
 button:hover, a.btn-link:hover {
     transform: scale(1.05);
     filter: brightness(1.1);
 }
 
+/* Couleurs propres aux différentes actions/boutons du site. */
 .btn-accueil { background-color: #e74c3c !important; }
 .btn-retour { background-color: #df9101 !important; }
 .btn-début { background-color: #1580c7 !important; }
@@ -187,9 +190,7 @@ button:hover, a.btn-link:hover {
 .btn-continuer { background-color: #28a745 !important; }
 .btn-test { background-color: #6d077a !important; }
 .btn-gpx { background-color: #ff771d !important;}
-/* =========================================
-   5. COMPOSANTS SPÉCIFIQUES (Alerte & Menu)
-   ========================================= */
+/* ALERTE ET MENU : panneau plein écran affiché sur ordinateur selon la règle média ci-dessous. */
 #alerte-ordinateur {
     display: none;
     position: fixed;
@@ -201,10 +202,12 @@ button:hover, a.btn-link:hover {
     align-items: center;
 }
 
+/* À partir de 1024 px, l'alerte devient une superposition flex et couvre la page. */
 @media screen and (min-width: 1024px) {
     #alerte-ordinateur { display: flex; }
 }
 
+/* Boîte de contenu centrée à l'intérieur de l'alerte. */
 .boite-alerte {
     background: white;
     padding: 40px;
@@ -213,6 +216,7 @@ button:hover, a.btn-link:hover {
     text-align: center;
 }
 
+/* Bloc repliable natif servant de menu ou de section de détails. */
 details {
     background-color: white;
     border-radius: 15px;
@@ -222,15 +226,14 @@ details {
     cursor: pointer;
 }
 
+/* Titre cliquable du bloc repliable. */
 summary {
     font-weight: bold;
     color: #27ae60;
     padding: 10px;
 }
 
-/* =========================================
-   6. ADAPTATION MOBILE (Smartphone)
-   ========================================= */
+/* ADAPTATION MOBILE : ajustements généraux pour les écrans de 767 px de large ou moins. */
 @media screen and (max-width: 767px) {
     
     body {
@@ -241,42 +244,46 @@ summary {
         font-size: 1.5em;
     }
 
-    /* Logos agrandis et centrés sur téléphone */
+    /* Les logos passent dans le flux normal et sont centrés sur téléphone. */
     .logo-accueil, .logo-jeu {
         position: relative !important;
         top: 0 !important;
         left: 0 !important;
         margin: 15px auto !important;
-        max-width: 280px !important; /* Bien grand sur tel */
+        max-width: 280px !important; /* Limite leur largeur sur téléphone. */
         width: 85% !important;
         display: block !important;
     }
 
     .logo-ville {
+        /* Réduit spécifiquement le logo de la ville sur petit écran. */
         max-width: 180px !important;
     }
 
     input {
-        width: 90%; /* Prend toute la largeur sur tel */
+        width: 90%; /* Le champ utilise presque toute la largeur disponible. */
         margin: 10px 0;
     }
 
     #info-reponse {
-        display: block; /* Passe en dessous sur petit écran */
+        display: block; /* Place l'indice sous le champ sur petit écran. */
         margin: 5px 0 15px 0;
     }
 
     #taille25px {
+        /* Réduit la classe de texte concernée pour éviter un débordement mobile. */
         font-size: 19px !important;
     }
     
 }
 
+/* Animation de tremblement appliquée aux éléments portant cette classe. */
 .tremble {
     display: inline-block;
     animation: tremble 0.2s infinite;
 }
 
+/* Définit les positions successives de l'animation de tremblement. */
 @keyframes tremble {
     0%   { transform: translate(1px, 1px); }
     25%  { transform: translate(-1px, 0px); }
@@ -285,17 +292,15 @@ summary {
     100% { transform: translate(1px, 0px); }
 }
 
-/* =========================================
-   7. BULLES D'INDICE (💭)
-   ========================================= */
+/* BULLES D'INDICE : positionnement du déclencheur et présentation du texte d'aide. */
 
-/* Conteneur pour aligner la bulle par rapport au nuage */
+/* Sert de repère de positionnement à la bulle d'indice. */
 .conteneur-bulle {
     position: relative;
     display: inline-block;
 }
 
-/* Style de l'émoji nuage pour donner envie de cliquer */
+/* Icône nuage interactive qui ouvre l'indice. */
 .nuage-cliquable {
     cursor: pointer;
     font-size: 1.3em;
@@ -303,15 +308,16 @@ summary {
     transition: transform 0.2s;
 }
 
+/* Agrandit légèrement l'icône au survol. */
 .nuage-cliquable:hover {
     transform: scale(1.2);
 }
 
-/* La petite fenêtre qui apparaît au clic (SUR ORDINATEUR) */
+/* Bulle d'indice : masquée au départ et placée au-dessus de son déclencheur sur ordinateur. */
 .bulle-texte {
-    display: none; /* Cachée par défaut */
+    display: none; /* Reste masquée tant que la classe active n'est pas ajoutée. */
     position: absolute;
-    bottom: 130%; /* Se place juste au-dessus du nuage */
+    bottom: 130%; /* Décale la bulle au-dessus de l'icône nuage. */
     left: 50%;
     transform: translateX(-50%);
     
@@ -326,17 +332,17 @@ summary {
     font-size: 16px;
     box-sizing: border-box;
     
-    /* TAILLE FIXE SUR ORDINATEUR */
+    /* Largeur de lecture fixe sur ordinateur. */
     width: 640px; 
-    white-space: normal; /* Force les retours à la ligne des balises <p> */
+    white-space: normal; /* Autorise le retour à la ligne du texte contenu. */
 }
 
-/* Reste visible quand elle a la classe active */
+/* L'ajout de active affiche la bulle, notamment lors de son ouverture par script. */
 .bulle-texte.active {
     display: block !important;
 }
 
-/* Petite flèche en bas de la bulle qui pointe vers le nuage */
+/* Flèche décorative sous la bulle, orientée vers le déclencheur. */
 .bulle-texte::after {
     content: "";
     position: absolute;
@@ -348,7 +354,7 @@ summary {
     border-color: rgba(255, 255, 255, 0.98) transparent transparent transparent;
 }
 
-/* Le petit bouton fermer (X) */
+/* Bouton X positionné dans le coin supérieur droit de la bulle. */
 .bouton-fermer {
     position: absolute;
     top: 8px;
@@ -363,9 +369,7 @@ summary {
     color: #e74c3c;
 }
 
-/* ===================================================
-   ADAPTATION POUR LE TÉLÉPHONE (Écrans inférieurs à 750px)
-   =================================================== */
+/* Sur les écrans de 750 px ou moins, la bulle devient une fenêtre centrée et défilable. */
 @media screen and (max-width: 750px) {
     .bulle-texte {
         position: fixed !important;
@@ -383,12 +387,13 @@ summary {
         padding: 15px !important;
     }
 
+    /* La fenêtre mobile n'a plus besoin de la flèche vers le déclencheur. */
     .bulle-texte::after {
         display: none !important;
     }
 }
 
-/* Bouton fermer (X) en haut à droite */
+/* Style du bouton de fermeture de la bulle (règle répétée pour conserver le rendu prévu). */
 .bouton-fermer {
     position: absolute;
     top: 8px;
@@ -399,18 +404,19 @@ summary {
     cursor: pointer;
 }
 
+/* Signale le bouton de fermeture au survol en le colorant en rouge. */
 .bouton-fermer:hover {
-    color: #e74c3c; /* Devient rouge au survol */
+    color: #e74c3c; /* Indique visuellement que le X est interactif. */
 }
 
 
-/* =========================================
-   7bis. CARTE EN PLEIN ÉCRAN
-   ========================================= */
+/* CARTE PLEIN ÉCRAN : bouton d'accès, fenêtre de carte, fermeture et marqueurs numérotés. */
 .btn-carte {
+    /* Couleur du bouton qui ouvre la carte. */
     background-color: #1580c7;
 }
 
+/* Fenêtre superposée couvrant tout l'écran; elle est cachée jusqu'à activation. */
 .carte-modal {
     display: none;
     position: fixed;
@@ -422,15 +428,18 @@ summary {
     z-index: 10000;
 }
 
+/* Affiche la fenêtre de carte lorsqu'elle reçoit la classe active. */
 .carte-modal.active {
     display: block;
 }
 
+/* La carte occupe toute la surface de la fenêtre modale. */
 #carte-plein-ecran {
     width: 100%;
     height: 100%;
 }
 
+/* Bouton de fermeture centré en bas, au-dessus des commandes de la carte. */
 .carte-fermer {
     position: fixed;
     bottom: max(16px, env(safe-area-inset-bottom));
@@ -456,16 +465,19 @@ summary {
     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
+/* Agrandit légèrement le bouton de fermeture au survol. */
 .carte-fermer:hover {
     transform: translateX(-50%) scale(1.05);
     filter: brightness(1.1);
 }
 
+/* Retire le fond et la bordure du conteneur externe d'un marqueur numéroté. */
 .marker-numero {
     background: transparent;
     border: none;
 }
 
+/* Cercle coloré affichant le numéro du marqueur sur la carte. */
 .marker-numero span {
     display: flex;
     align-items: center;
@@ -480,11 +492,13 @@ summary {
     font-size: 14px;
 }
 
+/* Animation de changement de couleurs pour les éléments portant cette classe. */
 .multicolore {
     display: inline-block;
     animation: multicolore 0.5s infinite;
 }
 
+/* Couleurs successives de l'animation multicolore. */
 @keyframes multicolore {
     0%   { color: #ff0000; }
     25%  { color: #00ff00; }
@@ -493,9 +507,7 @@ summary {
     100% { color: #ff00ff; }
 }
 
-/* =========================================
-   8. BOUTON COPIE GPS
-   ========================================= */
+/* COPIE GPS : aligne le bouton de copie près du texte ou des coordonnées. */
 .btn-copier-gps {
     cursor: pointer;
     display: inline-block;
@@ -503,9 +515,7 @@ summary {
     margin-left: 5px;
 }
 
-/* =========================================
-   9. BOUTON BÊTA (fixe, bas gauche)
-   ========================================= */
+/* BOUTON BÊTA : raccourci fixé dans le coin inférieur gauche. */
 #btn-beta {
     position: fixed;
     bottom: 15px;
@@ -516,30 +526,31 @@ summary {
     padding: 8px 12px;
     font-size: 12px;
     border-radius: 5px;
-    opacity: 0.4; /* Opacité à 40% par défaut */
+    opacity: 0.4; /* Le bouton reste discret au repos. */
     z-index: 1000;
     cursor: pointer;
     transition: opacity 0.2s ease;
 }
 
+/* Rend le bouton bêta plus visible au survol. */
 #btn-beta:hover {
-    opacity: 0.6; /* Devient bien visible quand on passe la souris dessus */
+    opacity: 0.6; /* Augmente son opacité quand le pointeur le survole. */
 }
 
-/* =========================================
-   10. CHAMPS DE FORMULAIRES (bug, commentaires)
-   ========================================= */
+/* FORMULAIRES : largeur maximale et alignement du formulaire standard. */
 .formulaire-standard {
     max-width: 500px;
     margin: 20px auto;
     text-align: left;
 }
 
+/* Espace entre les champs et libellé en évidence. */
 .champ-formulaire {
     margin: 12px 0;
     font-weight: bold;
 }
 
+/* Présentation commune des champs texte, zones de texte et listes d'un champ de formulaire. */
 .champ-formulaire input,
 .champ-formulaire textarea,
 .champ-formulaire select {
@@ -553,9 +564,7 @@ summary {
     margin: 6px 0;
 }
 
-/* =========================================
-   11. NOTIFICATION COPIE GPS
-   ========================================= */
+/* NOTIFICATION GPS : petit message fixe, centré en bas de l'écran après une copie. */
 .notification-copie {
     position: fixed;
     bottom: 20px;
@@ -572,13 +581,12 @@ summary {
     transition: opacity 0.5s ease;
 }
 
-/* =========================================
-   12. ÉCRAN DE VICTOIRE
-   ========================================= */
+/* ÉCRAN DE VICTOIRE : marges du conteneur et styles de ses différentes parties. */
 .ecran-victoire {
     padding: 20px;
 }
 
+/* Panneau contenant le message de réussite. */
 .ecran-victoire__message {
     background: rgb(243, 236, 203);
     padding: 20px;
@@ -588,17 +596,20 @@ summary {
     max-width: 700px;
 }
 
+/* Centre le badge de réussite sous le message. */
 .ecran-victoire__badge {
     text-align: center;
     margin-top: 20px;
 }
 
+/* Image du badge : largeur adaptable et coins arrondis. */
 .ecran-victoire__badge img {
     border-radius: 15px;
     max-width: 600px;
     width: 100%;
 }
 
+/* Zone de commentaire liée à la victoire, alignée à gauche pour la lecture. */
 .ecran-victoire__commentaire {
     background: rgba(255,255,255,0.95);
     padding: 20px;
@@ -608,9 +619,7 @@ summary {
     text-align: left;
 }
 
-/* =========================================
-   13. ERREUR DE VÉRIFICATION
-   ========================================= */
+/* ERREUR DE VÉRIFICATION : panneau rouge affiché lorsque la vérification échoue. */
 .echec-aventure {
     background: #f8d7da;
     border: 2px solid #dc3545;
@@ -622,10 +631,9 @@ summary {
 
 
 
-/* =========================================
-   14. Un très beau tableau 
-   ========================================= */
+/* TABLEAU DES TARIFS : conteneur principal, en-tête, cellules, alternance et survol des lignes. */
 
+/* Cadre du tableau, centré et limité en largeur. */
     .tableau-tarifs {
         width: 100%;
         max-width: 600px;
@@ -639,11 +647,13 @@ summary {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
+    /* En-tête du tableau avec fond dégradé et texte blanc. */
     .tableau-tarifs thead {
         background: linear-gradient(135deg, #1e3c72, #2a5298);
         color: #ffffff;
     }
 
+    /* Espacement et typographie des cellules d'en-tête. */
     .tableau-tarifs th {
         padding: 14px 16px;
         text-align: left;
@@ -652,11 +662,13 @@ summary {
         letter-spacing: 0.5px;
     }
 
+    /* Aligne les montants de la dernière colonne à droite. */
     .tableau-tarifs th:last-child, 
     .tableau-tarifs td:last-child {
         text-align: right;
     }
 
+    /* Espacement, séparateur et couleur du texte des cellules de données. */
     .tableau-tarifs td {
         padding: 12px 16px;
         border-bottom: 1px solid #eef2f5;
@@ -664,61 +676,39 @@ summary {
         font-size: 0.95rem;
     }
 
-    /* Effet une ligne sur deux */
+    /* Teinte une ligne sur deux pour faciliter le suivi horizontal. */
     .tableau-tarifs tbody tr:nth-child(even) {
         background-color: #f8fafc;
     }
 
-    /* Effet au survol */
+    /* Change légèrement le fond de la ligne survolée. */
     .tableau-tarifs tbody tr:hover {
         background-color: #f1f5f9;
         transition: background-color 0.2s ease;
     }
 
-    /* Enlever la bordure sur la dernière ligne */
+    /* Supprime le trait sous les cellules de la dernière ligne. */
     .tableau-tarifs tbody tr:last-child td {
         border-bottom: none;
     }
 
 
 
-    /* =========================================
-   15. BOUTON à propos (fixe, bas droite)
-   ========================================= */
-.btn-propos {
-    position: fixed;
-    bottom: 15px;
-    right: 15px;
-    background-color: #3a428b;
-    color: #ffffff;
-    border: 1px solid #2e5bbd;
-    padding: 8px 12px;
-    font-size: 14px;
-    border-radius: 5px;
-    opacity: 0.6;
-    z-index: 1000;
-    margin-top: 15px; /* Pousse le bouton vers le BAS, loin du texte */
-}
+/* BOUTON DÉSACTIVÉ : apparence grisée et curseur signalant l'indisponibilité. */
 
-
-
- /* =========================================
-   16. BOUTON à gris (désactivé)
-   ========================================= */
-
-/* Style du bouton désactivé */
+/* Apparence commune du bouton lorsqu'il ne peut pas être utilisé. */
 .btn-grise {
     background-color: #cccccc !important;
     color: #666666 !important;
     border: 2px solid #999999 !important;
-    cursor: not-allowed; /* Affiche un curseur "interdit" au survol */
+    cursor: not-allowed; /* Signale que l'action n'est pas disponible. */
     opacity: 0.7;
     padding: 10px 20px;
     border-radius: 8px;
     font-weight: bold;
 }
 
-/* Style du chrono à côté */
+/* Compte à rebours affiché à côté du bouton désactivé. */
 .texte-chrono {
     font-weight: bold;
     color: #d90429;
@@ -726,11 +716,9 @@ summary {
     font-size: 0.95em;
 }
 
- /* =========================================
-        Cases à cocher personnalisées
-   ========================================= */
+/* CASES À COCHER : remplace l'apparence native par une case personnalisée. */
 
-
+/* Apparence de la case lorsqu'elle n'est pas cochée. */
 input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
@@ -744,6 +732,7 @@ input[type="checkbox"] {
     background-color: white;
 }
 
+/* Case cochée : fond vert et coche dessinée en SVG intégré. */
 input[type="checkbox"]:checked {
     background-color: #4CAF50;
     border-color: #4CAF50;
@@ -753,32 +742,34 @@ input[type="checkbox"]:checked {
     background-position: center;
 }
 
+/* Met en évidence la case quand le pointeur la survole. */
 input[type="checkbox"]:hover {
     border-color: #4CAF50;
     transform: scale(1.1);
 }
 
 
-/* =========================================
-   LISTE DES COMMENTAIRES (STYLE CLAUDE + VAGABONDER)
-   ========================================= */
+/* COMMENTAIRES : largeur de la liste et styles de chaque carte et de son contenu. */
 
+/* Conteneur centré de la liste des commentaires. */
 .commentaires-contenu {
     max-width: 640px;
     margin: 30px auto 0;
     padding: 0 15px 20px;
 }
 
+
+/* Titre de la section des commentaires. */
 .commentaires-titre {
     text-align: center;
     color: var(--couleur-principale, #2c3e50);
     margin: 20px 0 15px;
 }
 
-/* La carte de commentaire de Claude aux couleurs de ton site */
+/* Carte individuelle d'un commentaire : fond, bordure décorative et espacement. */
 .commentaire {
     background: #ffffff;
-    border-left: 5px solid var(--couleur-principale, #e0a96d); /* Bordure latérale */
+    border-left: 5px solid var(--couleur-principale, #e0a96d); /* Repère coloré sur le côté de la carte. */
     border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 16px;
@@ -786,6 +777,7 @@ input[type="checkbox"]:hover {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* Ligne supérieure du commentaire, avec auteur et date espacés. */
 .commentaire-entete {
     display: flex;
     align-items: center;
@@ -795,17 +787,18 @@ input[type="checkbox"]:hover {
     margin-bottom: 8px;
 }
 
+/* Mise en forme du nom ou pseudonyme de l'auteur. */
 .commentaire-entete strong {
     color: var(--couleur-principale, #2c3e50);
     font-size: 1.05em;
 }
 
-/* Pseudo avec émoticône boussole/aventure */
+/* Ajoute une boussole décorative avant le nom de l'auteur. */
 .commentaire-entete strong::before {
     content: "🧭 ";
 }
 
-/* Badge de date style badge d'aventure */
+/* Date présentée sous forme de petit badge. */
 .commentaire-date {
     background: #fdf6ec;
     color: #c07d3e;
@@ -815,12 +808,14 @@ input[type="checkbox"]:hover {
     border-radius: 12px;
 }
 
+/* Texte du commentaire, sans marge supérieure ou inférieure supplémentaire. */
 .commentaire-message {
     margin: 0;
     color: #444;
     line-height: 1.5;
 }
 
+/* Message affiché lorsqu'il n'y a encore aucun commentaire. */
 .commentaire-vide {
     text-align: center;
     color: #888;
@@ -828,6 +823,7 @@ input[type="checkbox"]:hover {
     padding: 30px 0;
 }
 
+/* Lien ou bouton permettant d'ouvrir la section des commentaires. */
 .btn-commentaires {
     display: inline-flex;
     align-items: center;
@@ -843,6 +839,7 @@ input[type="checkbox"]:hover {
     transition: all 0.2s ease-in-out;
 }
 
+/* État visuel du bouton de commentaires lorsque la souris passe dessus. */
 .btn-commentaires:hover {
     background-color: var(--couleur-principale, #2c3e50);
     color: #ffffff;
@@ -850,34 +847,34 @@ input[type="checkbox"]:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* Annule le déplacement du survol pendant l'appui sur le bouton. */
 .btn-commentaires:active {
     transform: translateY(0);
 }
 
+/* Second réglage du conteneur de commentaires, avec davantage d'espace en bas. */
 .commentaires-contenu {
     max-width: 640px;
     margin: 30px auto 0;
-    padding: 0 15px 80px; /* 80px d'espace libre tout en bas */
+    padding: 0 15px 80px; /* Réserve de l'espace sous la liste des commentaires. */
 }
 
-/* =========================================
-   MODALE & COMMENTAIRES — FOND & COULEURS
-   ========================================= */
+/* MODALE DES COMMENTAIRES : fond défilant et palette adaptée au thème du site. */
 
-/* 1. La modale prend l'image de fond numéro 2 et permet de défiler */
+/* Image de fond de la fenêtre et défilement vertical si son contenu dépasse l'écran. */
 #commentaires-modal {
     background-image: url('https://www.de-plume-en-plume.fr/uploads/images/sources/f89b46b0d271a8227544406e20533cb72332ff8c.png');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     background-color: #fdfaf0;
-    overflow-y: auto; /* Permet de scroller si la liste de commentaires est longue */
+    overflow-y: auto; /* Autorise le défilement si la liste est longue. */
 }
 
-/* 2. Le fond derrière le texte des commentaires prend le beige/parchemin de Vagabonder */
+/* Redéfinit la carte de commentaire dans le thème beige/parchemin de l'aventure. */
 .commentaire {
-    background: rgb(243, 236, 203); /* Le même fond que tes cartes d'étapes */
-    border-left: 5px solid #2c3e50;  /* Bordure sombre rappelant ton titre/thème */
+    background: rgb(243, 236, 203); /* Reprend le fond des cartes d'étapes. */
+    border-left: 5px solid #2c3e50;  /* Rappelle la couleur du titre et du thème. */
     border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 16px;
@@ -885,10 +882,12 @@ input[type="checkbox"]:hover {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
+/* Couleur de l'auteur dans le thème de la modale. */
 .commentaire-entete strong {
     color: #2c3e50;
 }
 
+/* Couleurs et forme de la date dans le thème de la modale. */
 .commentaire-date {
     background: rgba(255, 255, 255, 0.7);
     color: #2c3e50;
@@ -898,13 +897,14 @@ input[type="checkbox"]:hover {
     border-radius: 12px;
 }
 
+/* Couleur du texte du commentaire dans le thème de la modale. */
 .commentaire-message {
     margin: 0;
     color: #2c3e50;
     line-height: 1.5;
 }
 
-/* Note du développeur façon réponse YouTube (sans italique) */
+/* Réponse du développeur, indentée et séparée du commentaire par un trait. */
 .commentaire-reponse-dev {
     margin-top: 10px;
     margin-left: 20px;
@@ -912,24 +912,23 @@ input[type="checkbox"]:hover {
     border-left: 2px solid var(--couleur-principale, #2c3e50);
     font-size: 0.9em;
     color: #555;
-    font-style: normal; /* Texte droit, sans italique */
+    font-style: normal; /* Garde le texte droit plutôt qu'en italique. */
 }
 
+/* Couleur du nom ou libellé mis en gras dans la réponse du développeur. */
 .commentaire-reponse-dev strong {
     color: var(--couleur-principale, #2c3e50);
 }
 
 
-/* =========================================
-   BOUTON DE CHANGEMENT DE LANGUE (Stable et Fluide)
-   ========================================= */
+/* LANGUE : bouton placé en haut à droite avec un style bois/parchemin. */
 #btn-langue {
     position: absolute;
     top: 15px;
     right: 15px;
     z-index: 10000;
     
-    /* Style "Bois / Parchemin" */
+    /* Dégradé parchemin et contour brun pour le thème du bouton. */
     background: linear-gradient(135deg, #fdf6ec, #eedebe);
     color: #2c3e50;
     border: 3px solid #7c4b1a;
@@ -943,7 +942,7 @@ input[type="checkbox"]:hover {
     
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.8);
     
-    /* On garde une transition douce uniquement sur la couleur et l'ombre, sans effet de zoom bizarre au clic */
+    /* Transition limitée aux couleurs et à l'ombre, sans zoom lors du clic. */
     transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
     font-family: inherit;
     display: flex;
@@ -951,7 +950,7 @@ input[type="checkbox"]:hover {
     gap: 6px;
 }
 
-/* Au survol de la souris : le bouton s'illumine légèrement, sans changer de taille brusquement */
+/* Éclaircit le bouton au survol sans changer brusquement ses dimensions. */
 #btn-langue:hover {
     background: linear-gradient(135deg, #ffffff, #f7ecdc);
     border-color: #a06222;
@@ -959,14 +958,41 @@ input[type="checkbox"]:hover {
     filter: brightness(1.05);
 }
 
-/* Quand on clique dessus : plus aucun effet de rétrécissement ou de saut, il reste bien en place */
+/* Empêche un déplacement ou un rétrécissement du bouton pendant l'appui. */
 #btn-langue:active {
     transform: none;
 }
 
+/* Réglage final de la bulle d'indice : hauteur limitée, défilement interne et empilement au-dessus du contenu. */
 .bulle-texte {
     max-height: 250px;
     overflow-y: auto;
     position: relative;
     z-index: 100;
+}
+
+/* Bouton "À propos", affiché à son emplacement dans le contenu de la page. */
+.btn-propos {
+    display: inline-block;
+    background-color: #2b7bbd;
+    color: #ffffff;
+    border: 1px solid #194468;
+    padding: 8px 14px;
+    font-size: 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Micro-animation : le bouton devient plus visible et se soulève légèrement. */
+.btn-propos:hover,
+.btn-propos:focus-visible {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-propos {
+        transition: none;
+    }
 }
