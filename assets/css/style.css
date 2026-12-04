@@ -190,6 +190,7 @@ button:hover, a.btn-link:hover {
 .btn-continuer { background-color: #28a745 !important; }
 .btn-test { background-color: #6d077a !important; }
 .btn-gpx { background-color: #ff771d !important;}
+
 /* ALERTE ET MENU : panneau plein écran affiché sur ordinateur selon la règle média ci-dessous. */
 #alerte-ordinateur {
     display: none;
