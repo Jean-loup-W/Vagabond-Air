@@ -2,9 +2,32 @@ let clickCount = 0;
 let isUnlocked = false;
 let animationId = null;
 
-const logo = document.getElementById('logo-vaga');
-const screen = document.getElementById('dvd-screen');
-const emoji = document.getElementById('dvd-emoji');
+let screen = document.getElementById('dvd-screen');
+let emoji = document.getElementById('dvd-emoji');
+
+function getDVDOverlay() {
+  if (screen && !document.body.contains(screen)) {
+    screen = null;
+    emoji = null;
+  }
+
+  if (!screen) {
+    screen = document.createElement('div');
+    screen.id = 'dvd-screen';
+    screen.style.cssText = 'display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: transparent; z-index: 9999; overflow: hidden; pointer-events: none;';
+    document.body.appendChild(screen);
+  }
+
+  if (!emoji || !screen.contains(emoji)) {
+    emoji = document.createElement('div');
+    emoji.id = 'dvd-emoji';
+    emoji.textContent = '💿';
+    emoji.style.cssText = 'position: absolute; font-size: 45px; line-height: 1; user-select: none; -webkit-user-select: none; pointer-events: none;';
+    screen.appendChild(emoji);
+  }
+
+  return { screen, emoji };
+}
 
 // --- FONCTION SONORE ---
 function playTingSound(step) {
@@ -31,13 +54,17 @@ function playTingSound(step) {
 }
 
 // --- GESTION DU CLIC ET TRANSFORMATION ---
-if (logo && screen && emoji) {
-  logo.addEventListener('click', () => {
-    if (isUnlocked) return;
+document.addEventListener('click', (event) => {
+    const target = event.target;
+    const logo = target instanceof Element
+      ? target.closest('#logo-vaga, .logo-accueil')
+      : null;
 
+    if (!logo || isUnlocked) return;
     clickCount++;
     playTingSound(clickCount);
 
+    logo.style.transition = 'transform 0.2s ease';
     const newScale = 1 - (clickCount * 0.07);
     logo.style.transform = `scale(${Math.max(0, newScale)})`;
 
@@ -50,13 +77,22 @@ if (logo && screen && emoji) {
       const startX = rect.left + (rect.width / 2) - 20;
       const startY = rect.top + (rect.height / 2) - 20;
 
-      startDVDMode(startX, startY);
+      const overlay = getDVDOverlay();
+      startDVDMode(startX, startY, overlay.screen, overlay.emoji);
     }
-  });
-}
+});
 
-function startDVDMode(startX, startY) {
+function startDVDMode(startX, startY, screen, emoji) {
+  screen.style.position = 'fixed';
+  screen.style.inset = '0';
+  screen.style.width = '100vw';
+  screen.style.height = '100vh';
+  screen.style.zIndex = '2147483646';
   screen.style.display = 'block';
+
+  emoji.style.position = 'absolute';
+  emoji.style.zIndex = '1';
+  emoji.style.display = 'block';
 
   let x = startX;
   let y = startY;
@@ -71,11 +107,14 @@ function startDVDMode(startX, startY) {
   let speedY = (2 + Math.random() * 2.5) * dirY;
 
   function animate() {
-    const maxX = window.innerWidth - emoji.offsetWidth;
-    const maxY = window.innerHeight - emoji.offsetHeight;
+    const maxX = Math.max(0, window.innerWidth - emoji.offsetWidth);
+    const maxY = Math.max(0, window.innerHeight - emoji.offsetHeight);
 
     x += speedX;
     y += speedY;
+
+    x = Math.max(0, Math.min(x, maxX));
+    y = Math.max(0, Math.min(y, maxY));
 
     // 2. REBONDS ALEATOIRES ET DYNAMIQUES
     // Rebond horizontal

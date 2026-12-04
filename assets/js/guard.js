@@ -87,5 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href="/" class="btn-link btn-accueil">Accueil</a>
             </div>
         `;
+        import("/assets/js/egg.js");
     }
 });

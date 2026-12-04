@@ -181,6 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="/" class="btn-link btn-accueil">Accueil</a>
         `;
         document.body.appendChild(bloc);
+        import("/assets/js/egg.js");
     }
 
     const btnParametres = document.getElementById("btn-parametres");
