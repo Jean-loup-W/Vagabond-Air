@@ -5,10 +5,16 @@
  */
 
 export const commentaires = [
+                { 
+        parcours: "vivonne", 
+        pseudo: "Guly", 
+        message: "Super expérience ! Le parcours est vraiment bien pensé, on redécouvre Vivonne en s'amusant, les énigmes sont sympas, ni trop faciles ni trop compliquées.", 
+        date: "samedi 5 décembre 2026 12:05",
+        },
             { 
         parcours: "vivonne", 
         pseudo: "Dedette", 
-        message: "Super parcours", 
+        message: "Super parcours !", 
         date: "jeudi 26 novembre 2026. 21:41",
         },
             { 
