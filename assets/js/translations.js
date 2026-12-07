@@ -24,6 +24,9 @@ const CLE_LANGUE = 'vagabond-air-langue';
  * ============================================================ */
 const COMMUN = {
     "Accueil": "Home",
+    "Thème": "Theme",
+    "NON AU HARCÈLEMENT": "SAY NO TO BULLYING",
+    "🎄 Joyeuses fêtes avec Vagabond'air !": "🎄 Happy holidays with Vagabond'air!",
     "Retour": "Back",
     "Suivant": "Next",
     "Envoyer": "Send",
@@ -44,6 +47,25 @@ const COMMUN = {
     
 };
 
+const THEMES = {
+    "Thème actif : NON AU HARCÈLEMENT": "Active theme: SAY NO TO BULLYING",
+    "Thème actif : 🎄 Joyeuses fêtes avec Vagabond'air !": "Active theme: 🎄 Happy holidays with Vagabond'air!",
+    "Si vous souhaitez voir le texte correspondant à la période activer le thème sur l'accueil.": "To view the text for this period, activate the theme on the home page.",
+    "🛡️ Agissons ensemble contre le harcèlement – Programme pHARe": "🛡️ Let's work together to stop bullying – pHARe Program",
+    "Dans le cadre du programme ": "As part of the",
+    ", cette édition spéciale de ": " program, this special edition of",
+    " s'associe pleinement à la lutte contre le harcèlement et le cyberharcèlement. Parce que l'exploration et le jeu doivent toujours se faire dans un climat de respect, d'écoute et de bienveillance pour tout le monde.": "is fully committed to the fight against bullying and cyberbullying. Exploring and playing should always take place in an atmosphere of respect, listening and kindness for everyone.",
+    "Faisant moi-même partie du programme ": "As a member of the",
+    ", Je suis content de pouvoir contribuer à sensibiliser les joueurs et joueuses à ces problématiques importantes. Ensemble, nous pouvons créer un environnement sûr et inclusif pour tous.": " program, I'm glad to help raise awareness among players about these important issues. Together, we can create a safe and inclusive environment for everyone.",
+    "📢 Victime ou témoin ? Ne reste jamais seul(e) :": "📢 Victim or witness? Don't face it alone:",
+    "Le 3020 :": "3020 helpline:",
+    "Le numéro vert national d'écoute (gratuit, anonyme et confidentiel).": "The national helpline (free, anonymous and confidential).",
+    "Le 3018 :": "3018 helpline:",
+    "Le numéro dédié aux situations de cyberharcèlement.": "The helpline dedicated to cyberbullying cases.",
+    "Au collège :": "At school:",
+    "N'hésite pas à en parler immédiatement à un adulte de confiance ou à un membre de l'équipe pHARe.": "Don't hesitate to speak immediately to a trusted adult or a member of the pHARe team.",
+};
+
 /* ============================================================
  * 2) PAGE D'ACCUEIL  (index.html principal)
  * ============================================================ */
@@ -54,6 +76,7 @@ const ACCUEIL = {
     "Découvrez l'aventure de Celle-Lévescault": "Discover the Celle-Lévescault adventure",
     "Bêta": "Beta",
     "À propos de Vagabond'air": "About Vagabond'air",
+    "À propos de Vagabond'Air": "About Vagabond'Air",
     "🕵️ Voir l'Équipe d'exploration complète !": "🕵️ View the complete Exploration Team!",
     "🕵️ Équipe d'exploration complète !": "🕵️ Complete Exploration Team!",
     "💬 Laissez-moi un commentaire sur votre experience globale !": "💬 Leave me a comment about your overall experience!",
@@ -71,11 +94,19 @@ const ACCUEIL = {
     "Saisissez votre e-mail si vous souhaitez recevoir une réponse. Si vous préférer ne pas le fournir, merci de donner un maximum de détails sur le problème pour m'aider à le corriger.": "Enter your email if you would like to receive a reply. If you prefer not to give it, please give as many details as possible about the problem to help me fix it.",
 };
 
+const PAGE_404 = {
+    "Vagabond'air - Page introuvable": "Vagabond'air - Page not found",
+    "Oups ! Cette page n'existe pas ou plus sur Vagabond'Air.": "Oops! This page no longer exists on Vagabond'Air.",
+    "Oups ! Cette aventure n'existe pas...": "Oops! This adventure doesn't exist...",
+    "La page que tu cherches a dû être déplacée, supprimée ou l'URL comporte une petite erreur.": "The page you're looking for may have been moved or deleted, or the URL may contain a small typo.",
+};
+
 /* ============================================================
  * 3) PAGE D'INFORMATIONS DE VIVONNE  (/vivonne/index.html)
  * ============================================================ */
 const INFO_VIVONNE = {
     "Toutes les informations pratiques pour votre parcours à Vivonne : départ, accès, conseils de visite et détails du jeu de piste au cœur de la ville.": "All the practical information for your adventure in Vivonne: starting point, access, visiting tips and details of the trail game in the heart of the town.",
+    "Partez à l'aventure à Vivonne à travers un jeu de piste interactif. Explorez le patrimoine, résolvez 25 énigmes et découvrez l'histoire locale en vous amusant !": "Set off on an interactive treasure hunt in Vivonne. Explore local heritage, solve 25 riddles and discover the town's history as you have fun!",
     "Aventure à Vivonne": "Adventure in Vivonne",
     "Descriptif :": "Description:",
     "Bienvenue à Vivonne ! Cette quête va vous emmener au cœur de cette charmante ville, où vous découvrirez son histoire, ses secrets et ses trésors cachés. Préparez-vous à une aventure passionnante à travers les rues pavées, les monuments historiques et les lieux emblématiques de Vivonne. Que vous soyez un amateur d'histoire, un passionné de culture ou simplement curieux de découvrir une nouvelle destination, cette quête est faite pour vous !": "Welcome to Vivonne! This quest will take you to the heart of this charming town, where you will discover its history, its secrets and its hidden treasures. Get ready for an exciting adventure through cobbled streets, historic monuments and emblematic places of Vivonne. Whether you are a history lover, a culture enthusiast or simply curious to discover a new destination, this quest is made for you!",
@@ -85,7 +116,9 @@ const INFO_VIVONNE = {
     "🗺️ Voir le départ": "🗺️ View starting point",
     "Durée :": "Duration:",
     "Environ 2h": "About 2 hours",
+    "Environ 1h45": "About 1 hour 45 minutes",
     "Difficulté :": "Difficulty:",
+    "6/10 : 25 énigmes sont présentes à l'intérieur de l'aventure de Vivonne.": "6/10: the Vivonne adventure includes 25 riddles.",
     "6.5/10 : 21 énigmes sont présentes à l'intérieur de l'aventure de Vivonne.": "6.5/10: there are 21 riddles inside the Vivonne adventure.",
     "Distance :": "Distance:",
     "🗺️ Voir le parcours entier": "🗺️ View the whole route",
@@ -93,6 +126,7 @@ const INFO_VIVONNE = {
     "Ce parcours n'est pas accessible aux personnes à mobilité réduite pour le moment.": "This route is currently not accessible to people with reduced mobility.",
     "Poussette :": "Stroller:",
     "Le parcours est accessible aux personnes en poussette, Attention Un escalier incontournable mais facilement montable est présent sur le parcours Et un 2e contournable suivez le chemin indiqué par cette emoji : \"👶\"": "The route is suitable for people with strollers. There is one unavoidable but manageable staircase along the route, and a second staircase that can be avoided; follow the route marked with this emoji: \"👶\".",
+    "Le parcours est accessible aux poussettes, Attention Un escalier facilement montable est présent sur le parcours.": "The route is stroller-friendly. There is one easy-to-climb staircase along the way.",
     "Panneau d'information :": "Information boards:",
     "Cherchez les panneaux d'informations, ils vous seront très utiles pour les énigmes.": "Look for the information boards, they will be very useful for the riddles.",
     "Informations importantes :": "Important information:",
@@ -527,6 +561,51 @@ const AVENTURE_VIVONNE = {
 
     /* --- Étape 28 --- */
     "– Bon, eh bien, grand merci à vous, cher(s) explorateur(s), de nous avoir accompagnés dans cette aventure. Au plaisir de vous recontacter pour une prochaine expédition ! Il est temps maintenant de nous concerter pour vous donner un indice chacun.": "– Well then, a big thank you, dear explorer(s), for joining us on this adventure. We look forward to contacting you again for another expedition! It is now time for us to confer so that we can each give you a clue.",
+
+    /* --- Textes séparés par la mise en forme HTML du parcours --- */
+    "– J'espère que vous avez juste, vous aurez une récompense à la fin de l'aventure.": "– I hope you got it right; you'll receive a reward at the end of the adventure.",
+    "– Nous allons maintenant ": "– We will now go",
+    "nous rendre à la médiathèque de Vivonne": "to the Vivonne media library",
+    ": en remontant la rue, en tournant à droite et juste après le parking à droite": "by going back up the street, turning right, and just after the car park on your right,",
+    "vous verrez un petit chemin au niveau d'un ": "you will see a small path next to an",
+    "poteau électrique": "electricity pole",
+    ". Empruntez-le. Vous arriverez sur le parking de la médiathèque, avancez jusqu'à la bâtisse. (Point GPS : {gps})": ". Take it. You'll reach the media library car park; continue up to the building. (GPS point: {gps})",
+    ", nous allons nous rendre juste à côté. ": ", we'll head nearby.",
+    "Remontez un petit peu la pente": "Walk a little way up the slope",
+    "qui rejoint la route et vous verrez un ": "that leads to the road, where you will see a",
+    "panneau sur votre droite": "sign on your right",
+    ". Si vous ne le voyez pas, voici au cas où les coordonnées GPS : ({gps}).": ". If you can't find it, here are the GPS coordinates just in case: ({gps}).",
+    "– Même pas besoin de coordonnées GPS cette fois : il suffit tout simplement de": "– No GPS coordinates are needed this time: simply",
+    "traverser le petit pont en bois et de repérer la 2ᵉ pierre à votre droite": "cross the small wooden bridge and look for the second stone on your right",
+    "avec un nombre inscrit.": "with a number written on it.",
+    "Si vous n'avez pas réussi à le lire, il y a écrit « 179 ».": "If you couldn't read it, it says \"179\".",
+    "Traversez tout le parc": "Cross the whole park",
+    ", en suivant le chemin, puis ": ", follow the path, then",
+    "montez l'escalier": "go up the stairs",
+    " et empruntez la passerelle qui enjambe la rivière. Une fois la passerelle traversée, ": "and take the footbridge over the river. Once across,",
+    "tournez immédiatement à gauche": "turn immediately left",
+    " et traversez le petit pont en pierre pour rejoindre la source Marot (point GPS : {gps}).": "and cross the small stone bridge to reach the Marot spring (GPS point: {gps}).",
+    "Continuez sur le parking": "Continue across the car park",
+    " pour rejoindre la route et ": "to reach the road and",
+    "prenez à droite en passant sous le pont": "turn right and go under the bridge",
+    "Au rond-point": "At the roundabout",
+    ", prenez la première sortie (tout droit) et ": ", take the first exit (straight ahead) and",
+    "ne traversez pas le pont": "do not cross the bridge",
+    ", car Archiva voulait vous parler de quelque chose. (coordonnées GPS : {gps})": ", because Archiva wanted to talk to you. (GPS coordinates: {gps})",
+    "– Bien sûr, tout de suite. ": "– Of course, right away.",
+    "Nous allons nous rendre à l'autre bout du parc": "We will head to the other end of the park",
+    ". Au niveau du parking qui se trouve devant la maison noble de Vivonne (« le château »). ": ", at the car park in front of Vivonne's noble house (\"the château\").",
+    "Au bout du parking": "At the far end of the car park",
+    ", vous verrez normalement un ": ", you should see a",
+    "panneau d'affichage": "notice board",
+    ", Z'édifice veut vous poser une question. (Voici les coordonnées GPS : {gps})": ", Z'édifice has a question for you. (GPS coordinates: {gps})",
+    "– Merci pour la réponse à ma question. Maintenant on va pouvoir aller ": "– Thanks for answering my question. Now we can go",
+    "devant la mairie": "to the town hall",
+    " pour lire le panneau.": "to read the sign.",
+    "Voici ma question : Au XVe siècle, dans quel style architectural, cet ancien prieuré a été reconstruit ?": "Here is my question: in the 15th century, in which architectural style was this former priory rebuilt?",
+    "Écrivez le style (1 mot attendu, ex. : renaissance)": "Enter the style in French (one word, lowercase; e.g. angevin).",
+    "– Ici même, sur la Place du Marché, s'élevaient jadis les vieilles halles de Vivonne, détruites en 1952. À quel siècle leur construction originelle pouvait-elle être datée ?": "– The old market halls of Vivonne once stood right here on Place du Marché. They were demolished in 1952. Which century might they originally have been built in?",
+    "– Alors voici ma question : à quel siècle, remontent les éléments les plus anciens de l'église actuelle ?": "– Now, here's my question: which century do the oldest parts of the current church date back to?",
 };
 
 /* ============================================================
@@ -701,6 +780,7 @@ const AVENTURE_CELLE = {
  * 5) PAGE « À PROPOS »  (propos.html)
  * ============================================================ */
 const A_PROPOS = {
+    "Découvrez l'histoire de Vagabond'air, le projet de jeux de piste et chasses au trésor interactives créé par William, 12 ans, pour explorer le patrimoine dans la Vienne.": "Discover the story of Vagabond'air, an interactive trail-game and treasure-hunt project created by 12-year-old William to explore the heritage of the Vienne region.",
     "Ce jeu vous est proposé et réalisé par William, 12 ans.": "This game is offered and created by William, 12 years old.",
     "Vagabond'air est un projet qui vous invite à explorer les villages, avec pour le moment le parcours de": "Vagabond'air is a project that invites you to explore villages, for now with the adventure in",
     "Vivonne": "Vivonne",
@@ -885,7 +965,7 @@ function normaliser(texte) {
 }
 
 const DICTIONNAIRE = new Map();
-[COMMUN, ACCUEIL, INFO_VIVONNE, AVENTURE_VIVONNE, INFO_CELLE, AVENTURE_CELLE, A_PROPOS, EQUIPE, MESSAGES_JS, CARTE, Legal].forEach(section => {
+[COMMUN, THEMES, ACCUEIL, PAGE_404, INFO_VIVONNE, AVENTURE_VIVONNE, INFO_CELLE, AVENTURE_CELLE, A_PROPOS, EQUIPE, MESSAGES_JS, CARTE, Legal].forEach(section => {
     Object.entries(section).forEach(([fr, en]) => DICTIONNAIRE.set(normaliser(fr), en));
 });
 
