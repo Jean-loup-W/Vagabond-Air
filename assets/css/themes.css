@@ -1,0 +1,187 @@
+/* ================================================= */
+/* --- THÈMES SPÉCIAUX : Bouton de bascule           */
+/* ================================================= */
+
+#btn-toggle-theme {
+    position: absolute;
+    top: 68px; /* On l'éloigne un peu plus du haut pour qu'il passe sous le bouton English */
+    right: 31px; /* Ajusté pour qu'il soit bien aligné au centre sous le bouton English */
+    z-index: 1000;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+/* ================================================= */
+/* --- THÈMES SPÉCIAUX : Non au harcèlement (pHARe)  */
+/* ================================================= */
+
+body.theme-harcelement {
+    background-color: #f0f4f8 !important;
+    color: #1a365d !important;
+}
+
+/* Style de l'étape du jeu en mode pHARe */
+body.theme-harcelement .etape {
+    border-top: 5px solid #009688 !important;
+    background-color: #ffffff !important;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 150, 136, 0.1) !important;
+}
+
+/* --- BANDEAU OFFICIEL "NON AU HARCÈLEMENT" (Centré et arrondi) --- */
+.bandeau-theme {
+    background-color: #009688; /* Le vert turquoise exact de l'affiche */
+    color: #ffffff;
+    text-align: center;
+    padding: 16px 20px;
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); 
+    
+    /* 🟢 Nouveaux réglages pour la largeur, le centrage et les coins arrondis */
+    max-width: 800px;         /* S'aligne parfaitement sur la largeur des blocs principaux */
+    margin: 20px auto 25px auto; /* Centre le bandeau et ajoute un espace au-dessus/en-dessous */
+    border-radius: 12px;       /* Arrondit joliment les coins */
+}
+
+/* --- FOND DES BLOCS (Équipe, Commentaires, Bugs) & FORMULAIRES --- */
+body.theme-harcelement details,
+body.theme-harcelement .ecran-victoire__commentaire,
+body.theme-harcelement .formulaire-standard {
+    background-color: #ffffff !important;
+    border: 1px solid #b2dfdb !important;
+    border-radius: 12px !important;
+    padding: 18px !important;
+    margin-bottom: 15px !important;
+    box-shadow: 0 4px 12px rgba(0, 150, 136, 0.08) !important;
+}
+
+body.theme-harcelement summary {
+    color: #00796b !important;
+    font-weight: bold;
+}
+
+/* Champs de texte et listes déroulantes */
+body.theme-harcelement select,
+body.theme-harcelement input[type="text"],
+body.theme-harcelement input[type="email"],
+body.theme-harcelement textarea {
+    border: 1px solid #80cbc4 !important;
+    background-color: #fafdfd !important;
+    color: #004d40 !important;
+    border-radius: 8px !important;
+    padding: 10px !important;
+}
+
+body.theme-harcelement select:focus,
+body.theme-harcelement input:focus,
+body.theme-harcelement textarea:focus {
+    border-color: #009688 !important;
+    outline: none;
+    box-shadow: 0 0 6px rgba(0, 150, 136, 0.3);
+}
+
+/* Boutons d'envoi et de validation */
+body.theme-harcelement button[type="submit"],
+body.theme-harcelement .btn-link {
+    background-color: #009688 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 150, 136, 0.2);
+}
+
+body.theme-harcelement button[type="submit"]:hover,
+body.theme-harcelement .btn-link:hover {
+    background-color: #00796b !important;
+}
+
+
+/* ================================================= */
+/* --- THÈMES SPÉCIAUX : Thème Vert (Accueil)       --- */
+/* ================================================= */
+body.theme-vert {
+    background-color: #eaf3ec !important;
+    color: #1f3a29 !important;
+}
+
+body.theme-vert .btn-link,
+body.theme-vert button[type="submit"],
+body.theme-vert .btn-propos {
+    background-color: #2e7d32 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+}
+
+body.theme-vert .btn-link:hover,
+body.theme-vert button[type="submit"]:hover,
+body.theme-vert .btn-propos:hover {
+    background-color: #1b5e20 !important;
+}
+
+body.theme-vert details {
+    background-color: #ffffff !important;
+    border: 1px solid #c8e6c9 !important;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+body.theme-vert summary {
+    color: #2e7d32 !important;
+    font-weight: bold;
+}
+
+body.theme-harcelement {
+    background-color: #e0f2f1 !important; /* Un vert d'eau très doux et lumineux */
+    color: #004d40 !important;
+}
+
+/* Transformation de la forme du bouton "À propos" pendant le thème NAH */
+body.theme-harcelement .btn-propos {
+    background-color: #009688 !important;
+    color: #ffffff !important;
+    border: 2px solid #004d40 !important;
+    border-radius: 50px !important; /* Forme pilule bien arrondie */
+    padding: 12px 24px !important;
+    font-weight: bold !important;
+    box-shadow: 0 4px 0px #004d40 !important; /* Effet bouton 3D / affiche */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+body.theme-harcelement .btn-propos:hover {
+    background-color: #00796b !important;
+    transform: translateY(-2px);
+}
+
+/* Ajoute automatiquement "+ NAH" après le texte sans modifier le HTML */
+body.theme-harcelement .btn-propos::after {
+    content: "+ NAH";
+    background-color: #ffffff;
+    color: #009688;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+html[lang="en"] body.theme-harcelement .btn-propos::after {
+    content: "+ STOP BULLYING";
+}
