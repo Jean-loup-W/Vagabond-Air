@@ -99,6 +99,13 @@ export const commentaires = [
     },
 
     // Celle-lévescault
+  
+        { 
+        parcours: "celle-levescault", 
+        pseudo: "Quelqu'un", 
+        message: "Le parcours est tout aussi bien que le 1er.", 
+        date: "mercredi 9 décembre 2026 15:23" 
+    },
 
     { 
         parcours: "celle-levescault", 
