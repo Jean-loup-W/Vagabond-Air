@@ -65,6 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // Insertion globale du bandeau sous le logo / header (sur toutes les pages)
         insererBandeauSousLogo(themeActifTrouve.texteBandeau, themeActifTrouve.classeBandeau);
 
+        // Décale les boutons (langue + thème) sous le bandeau s'ils le chevauchent
+        activerPlacementBoutons();
+
         // Si c'est le thème de Noël, on lance les grosses boules de neige
         if (themeActifTrouve.nom === "theme-noel") {
             lancerNeige();
@@ -155,6 +158,84 @@ function insererBandeauSousLogo(texte, classeSpecifique) {
         document.body.prepend(bandeau);
     }
 }
+
+// ===================================================================
+// Placement des boutons langue + thème PENDANT UNE PÉRIODE DE THÈME
+// -------------------------------------------------------------------
+// Seul le bandeau compte : on ne regarde ni le logo, ni les autres
+// boutons de la page.
+// - S'il reste assez de place à droite du bandeau (écran large),
+//   les boutons restent à leur position normale (celle du CSS).
+// - Sinon, ils descendent juste sous le bandeau, toujours à droite.
+// Hors période de thème, cette fonction ne fait strictement rien.
+// ===================================================================
+let placementBoutonsActif = false; // passe à true uniquement en période de thème
+const positionsOrigine = new Map(); // top d'origine (CSS) de chaque bouton, lu une seule fois
+
+function placerBoutonsSousBandeau() {
+    if (!placementBoutonsActif) return;
+
+    const bandeau = document.getElementById('bandeau-dynamique-theme');
+    if (!bandeau) return;
+
+    const estVisible = b => b && getComputedStyle(b).display !== 'none';
+    const langue = document.getElementById('btn-langue');
+    const theme = document.getElementById('btn-toggle-theme');
+    const boutons = [langue, theme].filter(estVisible);
+    if (boutons.length === 0) return;
+
+    // On mémorise une seule fois la position d'origine du CSS (avant tout déplacement)
+    boutons.forEach(b => {
+        if (!positionsOrigine.has(b)) positionsOrigine.set(b, parseFloat(getComputedStyle(b).top) || 0);
+    });
+
+    const marge = 10; // espace entre le bandeau et les boutons
+    const zoneBandeau = bandeau.getBoundingClientRect();
+
+    // Y a-t-il la place à droite du bandeau ?
+    // (largeur du plus large bouton + sa distance au bord droit + marge)
+    const largeurEcran = document.documentElement.clientWidth;
+    const placeNecessaire = Math.max(...boutons.map(b =>
+        b.offsetWidth + (parseFloat(getComputedStyle(b).right) || 0)
+    )) + marge;
+
+    if (largeurEcran - zoneBandeau.right >= placeNecessaire) {
+        // Il y a la place : position normale du CSS
+        boutons.forEach(b => { if (b.style.top) b.style.top = ''; });
+        return;
+    }
+
+    // Pas la place : on descend sous le bas du bandeau, en gardant l'écart d'origine entre les boutons
+    const premier = boutons[0];
+    const repere = (premier.offsetParent || document.body).getBoundingClientRect().top;
+    const nouveauTop = Math.round(zoneBandeau.bottom - repere + marge);
+    const hautOrigine = positionsOrigine.get(premier);
+
+    boutons.forEach(b => {
+        const voulu = `${nouveauTop + positionsOrigine.get(b) - hautOrigine}px`;
+        if (b.style.top !== voulu) b.style.top = voulu; // on ne touche que si ça change
+    });
+}
+
+function activerPlacementBoutons() {
+    placementBoutonsActif = true;
+
+    let attente = null;
+    const replacer = () => {
+        cancelAnimationFrame(attente);
+        attente = requestAnimationFrame(placerBoutonsSousBandeau);
+    };
+
+    replacer();
+    window.addEventListener('resize', replacer);
+    window.addEventListener('load', replacer); // polices / images chargées
+
+    // Recalcule seulement si le BANDEAU change de taille (ex : passage en anglais)
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(replacer).observe(document.getElementById('bandeau-dynamique-theme'));
+    }
+}
+
 
 // Fonction pour générer les boules de neige du thème de Noël
 function lancerNeige() {

@@ -25,7 +25,6 @@ const CLE_LANGUE = 'vagabond-air-langue';
 const COMMUN = {
     "Accueil": "Home",
     "Thème": "Theme",
-    "NON AU HARCÈLEMENT": "SAY NO TO BULLYING",
     "🎄 Joyeuses fêtes avec Vagabond'air !": "🎄 Happy holidays with Vagabond'air!",
     "Retour": "Back",
     "Suivant": "Next",
@@ -49,7 +48,7 @@ const COMMUN = {
 
 const THEMES = {
     "Thème actif : 🎄 Joyeuses fêtes avec Vagabond'air !": "Active theme: 🎄 Happy holidays with Vagabond'air!",
-    "Si vous souhaitez voir le texte correspondant à la période activer le thème sur l'accueil.": "To view the text for this period, activate the theme on the home page.",
+    "Si vous souhaitez voir le texte correspondant à la période activez le thème sur l'accueil.": "To view the text for this period, activate the theme on the home page.",
 };
 
 /* ============================================================
