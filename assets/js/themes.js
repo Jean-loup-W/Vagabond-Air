@@ -263,18 +263,18 @@ function lancerNeige() {
     // ---------------------------------------------------------------
     // Nombre de boules DYNAMIQUE en fonction des FPS
     // - On mesure les FPS toutes les secondes.
-    // - Si ça rame (< 45 FPS) on retire des boules, si c'est fluide
-    //   (>= 55 FPS) on en ajoute, toujours entre MIN et MAX.
+    // - Si ça rame (< 30FPS) on retire des boules, si c'est fluide
+    //   (>= 45 FPS) on en ajoute, toujours entre MIN et MAX.
     // - Les boules sont ajoutées au-dessus de l'écran et retirées
     //   quand elles sortent en bas : aucun "pop" visible.
     // ---------------------------------------------------------------
     const MIN_BOULES = 15;
-    const MAX_BOULES = 65;
-    const FPS_BAS = 25;   // en dessous : on allège
+    const MAX_BOULES = 90;
+    const FPS_BAS = 30;   // en dessous : on allège
     const FPS_HAUT = 45;  // au-dessus : on peut en rajouter
     const PAS = 5;        // nombre de boules ajoutées / retirées à chaque ajustement
 
-    let nombreCible = 30; // valeur de départ, ajustée ensuite automatiquement
+    let nombreCible = 45; // valeur de départ, ajustée ensuite automatiquement
     const boules = [];
 
     function creerBoule(depuisLeHaut) {
