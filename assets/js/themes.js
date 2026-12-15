@@ -258,7 +258,7 @@ function lancerNeige() {
     `;
     document.head.appendChild(styleNeige);
 
-    const nombreBoules = 65;
+    const nombreBoules = 45;
     const boules = [];
 
     for (let i = 0; i < nombreBoules; i++) {
