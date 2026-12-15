@@ -10,7 +10,7 @@
 //  ---------------------------------------------------------------------
 //  Dans le <head> :
 //      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-//      <link rel="stylesheet" href="/assets/css/promenade.css">
+//      (styles : classes .dialogue-promenade dans /assets/css/style.css)
 //
 //  Dans le <body> : les points, dans l'ordre (= numéro sur la carte)
 //      <div class="promenade-points" hidden>

@@ -32,14 +32,6 @@ body.bg-3 {
     background-attachment: fixed;
 }
 
-/* Variante de fond numéro 4. */
-body.bg-4 {
-    background-image: url('https://www.de-plume-en-plume.fr/uploads/images/sources/5859764cdbbfef714a0d1f7f0f6f3d7dc3f5ee25.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-
 
 /* Titre principal : espacement supérieur, couleur et taille relative au texte de base. */
 h1 {
@@ -393,6 +385,7 @@ summary {
         display: none !important;
     }
 }
+
 
 /* Style du bouton de fermeture de la bulle (règle répétée pour conserver le rendu prévu). */
 .bouton-fermer {
@@ -996,4 +989,38 @@ input[type="checkbox"]:hover {
     .btn-propos {
         transition: none;
     }
+}
+
+/* =====================================================================
+   PROMENADES — fenêtre de dialogue plein écran (assets/js/map_promenade.js)
+   Le cadre derrière le texte des dialogues est la classe .etape.
+   ===================================================================== */
+
+/* Fenêtre de dialogue plein écran : recouvre (et masque) la carte.
+   "inherit" reprend le fond d'écran de la page (classe bg-x du body). */
+.dialogue-promenade {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10002; /* au-dessus de .carte-modal (10000) et de son bouton (10001) */
+    overflow-y: auto;
+    background: inherit;
+    padding: 20px 15px;
+    box-sizing: border-box;
+}
+
+.dialogue-promenade.active {
+    display: block;
+}
+
+/* Titre de l'étape dans le cadre */
+.dialogue-promenade .etape h2 {
+    margin-top: 0;
+}
+
+/* Bouton "Retour à la carte" : dans le cadre beige, sous les répliques
+   (style vert des boutons de style.css) */
+.dialogue-promenade-fermer {
+    display: block;
+    margin: 20px auto 0;
 }
