@@ -3,9 +3,9 @@
 const listeThemes = [ 
     {
         nom: "theme-noel",
-        actif: false,
-        dateDebut: "12-15",
-        dateFin: "12-26",
+        actif: "flag",      // Activé automatiquement par période
+        dateDebut: "12-15", // 15 décembre
+        dateFin: "12-26",   // 26 décembre
         texteBandeau: "🎄 Joyeuses fêtes avec Vagabond'air !",
         classeBandeau: "bandeau-theme-noel"
     }
@@ -18,10 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let themeActifTrouve = null;
     let enPeriodeDeTheme = false;
 
-    // 1. Vérification des dates et des thèmes actifs
     for (const theme of listeThemes) {
-        if (theme.actif === false) continue;
-
         let dansLaPeriode = false;
 
         if (theme.actif === true) {
@@ -48,11 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let statutTheme = localStorage.getItem("theme");
 
     if (!enPeriodeDeTheme) {
-        // Hors période : on remet par défaut la variable à 1 pour la prochaine fois
         localStorage.setItem("theme", "1");
         statutTheme = "1";
     } else {
-        // En période : si la variable n'existe pas encore, on l'initialise à "1"
         if (statutTheme === null) {
             statutTheme = "1";
             localStorage.setItem("theme", "1");
@@ -67,13 +62,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (enPeriodeDeTheme && statutTheme === "1") {
         document.body.classList.add(themeActifTrouve.nom);
         
-        if (window.location.pathname.includes("propos.html")) {
-            insererBandeau(themeActifTrouve.texteBandeau, themeActifTrouve.classeBandeau);
+        // Insertion globale du bandeau sous le logo / header (sur toutes les pages)
+        insererBandeauSousLogo(themeActifTrouve.texteBandeau, themeActifTrouve.classeBandeau);
+
+        // Si c'est le thème de Noël, on lance les grosses boules de neige
+        if (themeActifTrouve.nom === "theme-noel") {
+            lancerNeige();
         }
 
-        // Chargement de "themes.html" et extraction ciblée du bon bloc de texte
+        // Chargement du fichier externe "themes.html" et extraction ciblée
         if (elementTheme) {
-            fetch('themes.html') // Adapte le chemin si ton fichier est dans un sous-dossier (ex: '../themes.html')
+            fetch('themes.html')
                 .then(response => {
                     if (!response.ok) throw new Error("Fichier themes.html introuvable");
                     return response.text();
@@ -82,18 +81,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     const parser = new DOMParser();
                     const docHtml = parser.parseFromString(htmlText, 'text/html');
                     
-                    // Recherche le bloc correspondant au nom du thème actif (ex: #theme-noel)
                     const blocRecherche = docHtml.getElementById(themeActifTrouve.nom);
 
                     if (blocRecherche) {
                         elementTheme.innerHTML = blocRecherche.outerHTML;
                     } else {
-                        elementTheme.textContent = "Thème actif : " + themeActifTrouve.texteBandeau;
+                        elementTheme.innerHTML = "";
                     }
                 })
                 .catch(error => {
                     console.error("Erreur de chargement des thèmes:", error);
-                    elementTheme.textContent = "Thème actif : " + themeActifTrouve.texteBandeau;
+                    elementTheme.innerHTML = "";
                 });
         }
 
@@ -109,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!enPeriodeDeTheme) {
                 elementTheme.style.display = "none";
             } else {
-                elementTheme.textContent = " Si vous souhaitez voir le texte correspondant à la période activer le thème sur l'accueil.";
+                elementTheme.textContent = "Si vous souhaitez voir le texte correspondant à la période activez le thème sur l'accueil.";
                 elementTheme.style.color = "#e57373";
             }
         }
@@ -136,13 +134,13 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 localStorage.setItem("theme", "1");
             }
-            // Recharge la page pour appliquer instantanément le changement
             window.location.reload();
         });
     }
 });
 
-function insererBandeau(texte, classeSpecifique) {
+// Fonction pour insérer le bandeau globalement juste sous l'en-tête / logo
+function insererBandeauSousLogo(texte, classeSpecifique) {
     if (document.getElementById('bandeau-dynamique-theme')) return;
 
     const bandeau = document.createElement('div');
@@ -150,5 +148,82 @@ function insererBandeau(texte, classeSpecifique) {
     bandeau.className = `bandeau-theme ${classeSpecifique}`;
     bandeau.innerHTML = `<span>${texte}</span>`;
 
-    document.body.prepend(bandeau);
+    const header = document.querySelector('header');
+    if (header) {
+        header.insertAdjacentElement('afterend', bandeau);
+    } else {
+        document.body.prepend(bandeau);
+    }
+}
+
+// Fonction pour générer les boules de neige du thème de Noël
+function lancerNeige() {
+    const styleNeige = document.createElement("style");
+    styleNeige.textContent = `
+        body.theme-noel {
+            position: relative;
+            overflow-x: hidden;
+        }
+        .boule-neige {
+            position: fixed;
+            top: -20px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 998;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+            opacity: 0.85;
+        }
+    `;
+    document.head.appendChild(styleNeige);
+
+    const nombreBoules = 65;
+    const boules = [];
+
+    for (let i = 0; i < nombreBoules; i++) {
+        const boule = document.createElement("div");
+        boule.classList.add("boule-neige");
+        
+        // Taille aléatoire entre 12px et 25px (gros flocons/boules)
+        const taille = Math.random() * 13 + 12;
+        boule.style.width = `${taille}px`;
+        boule.style.height = `${taille}px`;
+        
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight;
+        let vitesseY = Math.random() * 1.2 + 1; 
+        
+        // Angle aléatoire entre -15° et +15°
+        let angleDeg = (Math.random() * 30) - 15; 
+        let angleRad = angleDeg * (Math.PI / 180);
+        let vitesseX = vitesseY * Math.tan(angleRad);
+
+        boule.style.left = `${x}px`;
+        boule.style.top = `${y}px`;
+
+        document.body.appendChild(boule);
+        boules.push({ element: boule, x, y, vitesseY, vitesseX });
+    }
+
+    function faireTomber() {
+        boules.forEach(b => {
+            b.y += b.vitesseY;
+            b.x += b.vitesseX;
+
+            if (b.y > window.innerHeight) {
+                b.y = -20;
+                b.x = Math.random() * window.innerWidth;
+            }
+
+            if (b.x > window.innerWidth) b.x = 0;
+            if (b.x < 0) b.x = window.innerWidth;
+
+            b.element.style.top = `${b.y}px`;
+            b.element.style.left = `${b.x}px`;
+        });
+
+        requestAnimationFrame(faireTomber);
+    }
+
+    requestAnimationFrame(faireTomber);
 }
