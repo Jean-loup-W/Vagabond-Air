@@ -247,7 +247,9 @@ function lancerNeige() {
         }
         .boule-neige {
             position: fixed;
-            top: -20px;
+            top: 0;
+            left: 0;
+            will-change: transform;
             background-color: #ffffff;
             border-radius: 50%;
             pointer-events: none;
@@ -258,50 +260,110 @@ function lancerNeige() {
     `;
     document.head.appendChild(styleNeige);
 
-    const nombreBoules = 45;
+    // ---------------------------------------------------------------
+    // Nombre de boules DYNAMIQUE en fonction des FPS
+    // - On mesure les FPS toutes les secondes.
+    // - Si ça rame (< 45 FPS) on retire des boules, si c'est fluide
+    //   (>= 55 FPS) on en ajoute, toujours entre MIN et MAX.
+    // - Les boules sont ajoutées au-dessus de l'écran et retirées
+    //   quand elles sortent en bas : aucun "pop" visible.
+    // ---------------------------------------------------------------
+    const MIN_BOULES = 15;
+    const MAX_BOULES = 65;
+    const FPS_BAS = 25;   // en dessous : on allège
+    const FPS_HAUT = 45;  // au-dessus : on peut en rajouter
+    const PAS = 5;        // nombre de boules ajoutées / retirées à chaque ajustement
+
+    let nombreCible = 30; // valeur de départ, ajustée ensuite automatiquement
     const boules = [];
 
-    for (let i = 0; i < nombreBoules; i++) {
+    function creerBoule(depuisLeHaut) {
         const boule = document.createElement("div");
         boule.classList.add("boule-neige");
-        
+
         // Taille aléatoire entre 12px et 25px (gros flocons/boules)
         const taille = Math.random() * 13 + 12;
         boule.style.width = `${taille}px`;
         boule.style.height = `${taille}px`;
-        
-        let x = Math.random() * window.innerWidth;
-        let y = Math.random() * window.innerHeight;
-        let vitesseY = Math.random() * 1.2 + 1; 
-        
+
+        const x = Math.random() * window.innerWidth;
+        // Au démarrage : réparties sur tout l'écran ; ensuite : apparaissent au-dessus
+        const y = depuisLeHaut
+            ? -taille - Math.random() * 150
+            : Math.random() * window.innerHeight;
+        const vitesseY = Math.random() * 1.2 + 1;
+
         // Angle aléatoire entre -15° et +15°
-        let angleDeg = (Math.random() * 30) - 15; 
-        let angleRad = angleDeg * (Math.PI / 180);
-        let vitesseX = vitesseY * Math.tan(angleRad);
+        const angleRad = ((Math.random() * 30) - 15) * (Math.PI / 180);
+        const vitesseX = vitesseY * Math.tan(angleRad);
 
-        boule.style.left = `${x}px`;
-        boule.style.top = `${y}px`;
-
+        boule.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         document.body.appendChild(boule);
-        boules.push({ element: boule, x, y, vitesseY, vitesseX });
+        boules.push({ element: boule, x, y, vitesseY, vitesseX, taille });
     }
 
-    function faireTomber() {
-        boules.forEach(b => {
-            b.y += b.vitesseY;
-            b.x += b.vitesseX;
+    for (let i = 0; i < nombreCible; i++) creerBoule(false);
 
-            if (b.y > window.innerHeight) {
-                b.y = -20;
-                b.x = Math.random() * window.innerWidth;
+    // Mesure des FPS
+    let dernierInstant = performance.now();
+    let debutMesure = dernierInstant;
+    let imagesMesurees = 0;
+
+    function ajusterNombre(fps) {
+        if (fps < FPS_BAS && nombreCible > MIN_BOULES) {
+            nombreCible = Math.max(MIN_BOULES, nombreCible - PAS);
+        } else if (fps >= FPS_HAUT && nombreCible < MAX_BOULES) {
+            nombreCible = Math.min(MAX_BOULES, nombreCible + PAS);
+        }
+        // Ajout immédiat (au-dessus de l'écran) si on est en dessous de la cible
+        while (boules.length < nombreCible) creerBoule(true);
+        // Le retrait, lui, se fait en douceur dans faireTomber()
+    }
+
+    function faireTomber(maintenant) {
+        let ecart = maintenant - dernierInstant;
+        dernierInstant = maintenant;
+
+        // Onglet en arrière-plan / grosse pause : on ignore cette image pour ne pas fausser la mesure
+        if (ecart > 250) {
+            debutMesure = maintenant;
+            imagesMesurees = 0;
+            ecart = 16.67;
+        } else {
+            imagesMesurees++;
+            if (maintenant - debutMesure >= 1000) {
+                ajusterNombre(imagesMesurees * 1000 / (maintenant - debutMesure));
+                debutMesure = maintenant;
+                imagesMesurees = 0;
+            }
+        }
+
+        // Vitesse indépendante des FPS (référence : 60 images/s)
+        const facteur = ecart / 16.67;
+        const largeur = window.innerWidth;
+        const hauteur = window.innerHeight;
+
+        for (let i = boules.length - 1; i >= 0; i--) {
+            const b = boules[i];
+            b.y += b.vitesseY * facteur;
+            b.x += b.vitesseX * facteur;
+
+            if (b.y > hauteur) {
+                // Trop de boules ? On retire celle qui vient de sortir de l'écran
+                if (boules.length > nombreCible) {
+                    b.element.remove();
+                    boules.splice(i, 1);
+                    continue;
+                }
+                b.y = -b.taille;
+                b.x = Math.random() * largeur;
             }
 
-            if (b.x > window.innerWidth) b.x = 0;
-            if (b.x < 0) b.x = window.innerWidth;
+            if (b.x > largeur) b.x = 0;
+            if (b.x < 0) b.x = largeur;
 
-            b.element.style.top = `${b.y}px`;
-            b.element.style.left = `${b.x}px`;
-        });
+            b.element.style.transform = `translate3d(${b.x}px, ${b.y}px, 0)`;
+        }
 
         requestAnimationFrame(faireTomber);
     }
