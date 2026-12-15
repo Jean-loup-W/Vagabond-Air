@@ -1,0 +1,36 @@
+/* =====================================================================
+   PROMENADES — mise en forme commune à toutes les pages promenade
+   (utilisé avec assets/js/map_promenade.js)
+
+   Le cadre derrière le texte des dialogues est la classe .etape de
+   style.css (même rendu que dans vivonne/aventure.html).
+   ===================================================================== */
+
+/* Fenêtre de dialogue plein écran : recouvre (et masque) la carte.
+   "inherit" reprend le fond d'écran de la page (classe bg-x du body). */
+.dialogue-promenade {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10002; /* au-dessus de .carte-modal (10000) et de son bouton (10001) */
+    overflow-y: auto;
+    background: inherit;
+    padding: 20px 15px;
+    box-sizing: border-box;
+}
+
+.dialogue-promenade.active {
+    display: block;
+}
+
+/* Titre de l'étape dans le cadre */
+.dialogue-promenade .etape h2 {
+    margin-top: 0;
+}
+
+/* Bouton "Retour à la carte" : dans le cadre beige, sous les répliques
+   (style vert des boutons de style.css) */
+.dialogue-promenade-fermer {
+    display: block;
+    margin: 20px auto 0;
+}

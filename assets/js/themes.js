@@ -269,7 +269,7 @@ function lancerNeige() {
     //   quand elles sortent en bas : aucun "pop" visible.
     // ---------------------------------------------------------------
     const MIN_BOULES = 15;
-    const MAX_BOULES = 90;
+    const MAX_BOULES = 75;
     const FPS_BAS = 30;   // en dessous : on allège
     const FPS_HAUT = 45;  // au-dessus : on peut en rajouter
     const PAS = 5;        // nombre de boules ajoutées / retirées à chaque ajustement
