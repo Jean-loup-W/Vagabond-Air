@@ -48,22 +48,8 @@ const COMMUN = {
 };
 
 const THEMES = {
-    "Thème actif : NON AU HARCÈLEMENT": "Active theme: SAY NO TO BULLYING",
     "Thème actif : 🎄 Joyeuses fêtes avec Vagabond'air !": "Active theme: 🎄 Happy holidays with Vagabond'air!",
     "Si vous souhaitez voir le texte correspondant à la période activer le thème sur l'accueil.": "To view the text for this period, activate the theme on the home page.",
-    "🛡️ Agissons ensemble contre le harcèlement – Programme pHARe": "🛡️ Let's work together to stop bullying – pHARe Program",
-    "Dans le cadre du programme ": "As part of the",
-    ", cette édition spéciale de ": " program, this special edition of",
-    " s'associe pleinement à la lutte contre le harcèlement et le cyberharcèlement. Parce que l'exploration et le jeu doivent toujours se faire dans un climat de respect, d'écoute et de bienveillance pour tout le monde.": "is fully committed to the fight against bullying and cyberbullying. Exploring and playing should always take place in an atmosphere of respect, listening and kindness for everyone.",
-    "Faisant moi-même partie du programme ": "As a member of the",
-    ", Je suis content de pouvoir contribuer à sensibiliser les joueurs et joueuses à ces problématiques importantes. Ensemble, nous pouvons créer un environnement sûr et inclusif pour tous.": " program, I'm glad to help raise awareness among players about these important issues. Together, we can create a safe and inclusive environment for everyone.",
-    "📢 Victime ou témoin ? Ne reste jamais seul(e) :": "📢 Victim or witness? Don't face it alone:",
-    "Le 3020 :": "3020 helpline:",
-    "Le numéro vert national d'écoute (gratuit, anonyme et confidentiel).": "The national helpline (free, anonymous and confidential).",
-    "Le 3018 :": "3018 helpline:",
-    "Le numéro dédié aux situations de cyberharcèlement.": "The helpline dedicated to cyberbullying cases.",
-    "Au collège :": "At school:",
-    "N'hésite pas à en parler immédiatement à un adulte de confiance ou à un membre de l'équipe pHARe.": "Don't hesitate to speak immediately to a trusted adult or a member of the pHARe team.",
 };
 
 /* ============================================================

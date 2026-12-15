@@ -2,14 +2,6 @@
 
 const listeThemes = [ 
     {
-        nom: "theme-harcelement",
-        actif: "flag", // true pour tester tout de suite, ou "flag" pour utiliser les dates
-        dateDebut: "12-10", // 10 décembre (début)
-        dateFin: "12-10",   // 10 décembre (fin)
-        texteBandeau: "NON AU HARCÈLEMENT",
-        classeBandeau: "bandeau-theme-harcelement"
-    },
-    {
         nom: "theme-noel",
         actif: false,
         dateDebut: "12-15",
@@ -90,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const parser = new DOMParser();
                     const docHtml = parser.parseFromString(htmlText, 'text/html');
                     
-                    // Recherche le bloc correspondant au nom du thème actif (ex: #theme-harcelement)
+                    // Recherche le bloc correspondant au nom du thème actif (ex: #theme-noel)
                     const blocRecherche = docHtml.getElementById(themeActifTrouve.nom);
 
                     if (blocRecherche) {
