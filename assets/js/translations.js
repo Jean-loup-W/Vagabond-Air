@@ -49,6 +49,18 @@ const COMMUN = {
 const THEMES = {
     "Thème actif : 🎄 Joyeuses fêtes avec Vagabond'air !": "Active theme: 🎄 Happy holidays with Vagabond'air!",
     "Si vous souhaitez voir le texte correspondant à la période activez le thème sur l'accueil.": "To view the text for this period, activate the theme on the home page.",
+    "🎄 Joyeuses fêtes avec Vagabond'air – Édition de Noël": "🎄 Happy holidays with Vagabond'air – Christmas Edition",
+    "En cette période magique de fin d'année, cette édition spéciale de Vagabond'air se met aux couleurs de Noël. Parce que l'exploration et le jeu sont aussi l'occasion de partager de bons moments, de se détendre et de souffler un peu en famille ou entre amis.": "During this magical time at the end of the year, this special edition of Vagabond'air takes on the colours of Christmas. Exploring and playing are also opportunities to share good times, relax and unwind with family or friends.",
+    "En cette période magique de fin d'année, cette édition spéciale de": "During this magical time at the end of the year, this special edition of",
+    "se met aux couleurs de Noël. Parce que l'exploration et le jeu sont aussi l'occasion de partager de bons moments, de se détendre et de souffler un peu en famille ou entre amis.": "takes on the colours of Christmas. Exploring and playing are also opportunities to share good times, relax and unwind with family or friends.",
+    "Profitez bien de la magie de Noël, de la chaleur de vos proches et de cette fin d'année pour recharger vos batteries. Toute l'équipe d'exploration vous souhaite d'excellentes fêtes de fin d'année et de belles aventures sur le site !": "Make the most of Christmas magic, the warmth of your loved ones and the end of the year to recharge your batteries. The whole Exploration Team wishes you wonderful holiday celebrations and great adventures on the site!",
+    "✨ Petits rituels et traditions de saison :": "✨ Little rituals and seasonal traditions:",
+    "Le calendrier de l'Avent :": "The Advent calendar:",
+    "Pour compter les jours sagement jusqu'au grand jour.": "To count down the days until the big day.",
+    "Les illuminations :": "The lights:",
+    "Pour faire briller les yeux des petits et des grands dans les rues.": "To make the eyes of children and adults light up in the streets.",
+    "La gourmandise :": "The sweet treats:",
+    "Chocolats chauds, papillotes et bons repas bien mérités !": "Hot chocolate, festive wrapped sweets and well-earned hearty meals!",
 };
 
 /* ============================================================
