@@ -10,7 +10,7 @@ const HASH_MOT_DE_PASSE_VIP = "de5cb8bc262a7fe8b1469ed1cff0d3937952b276226ca8cb8
 
 const BOUTONS_BETA = [
     { nom: "Saveur & Festivité", selecteur: 'a[href="/saveur-festivite/"]',    vip: false },
-    { nom: "Promenade champêtre",  selecteur: 'a[href="/Promenade/Index.html"]', vip: false },
+    { nom: "Promenade champêtre",  selecteur: 'a[href="/Promenade/Index.html"]', vip: true  },
     { nom: "Réalité Augmentée",  selecteur: 'a[href="/test/R_Augmentée.html"]', vip: false },
 ];
 
