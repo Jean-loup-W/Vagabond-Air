@@ -8,10 +8,17 @@
   </metadata>
   <wpt lat="46.43444332811538" lon="0.26785342293203485">
     <ele>115.89308767649345</ele>
-    <name>Départ / Arrivée</name>
+    <name>Départ</name>
     <cmt>Parking près des terrains de foot, rue Pierre et Marie Curie.</cmt>
-    <desc>km 0 – Parking près des terrains de foot, rue Pierre et Marie Curie. La boucle revient ici.</desc>
+    <desc>km 0 – Parking près des terrains de foot, rue Pierre et Marie Curie.</desc>
     <sym>Parking Area</sym>
+  </wpt>
+  <wpt lat="46.434927" lon="0.267612">
+    <ele>117.25</ele>
+    <name>Arrivée</name>
+    <cmt>Fin de la promenade, à deux pas du parking de départ.</cmt>
+    <desc>km 3,8 – Fin de la promenade, à deux pas du parking de départ.</desc>
+    <sym>Flag, Blue</sym>
   </wpt>
   <wpt lat="46.433583" lon="0.26985">
     <ele>111.75</ele>
@@ -582,20 +589,8 @@
       <trkpt lat="46.435067" lon="0.267576">
         <ele>117.5</ele>
       </trkpt>
-      <trkpt lat="46.434792" lon="0.267645">
-        <ele>117</ele>
-      </trkpt>
-      <trkpt lat="46.434706" lon="0.267666">
-        <ele>116.75</ele>
-      </trkpt>
-      <trkpt lat="46.434561" lon="0.267656">
-        <ele>116.5</ele>
-      </trkpt>
-      <trkpt lat="46.434543" lon="0.267853">
-        <ele>116.25</ele>
-      </trkpt>
-      <trkpt lat="46.434523" lon="0.268072">
-        <ele>115.75</ele>
+      <trkpt lat="46.434927" lon="0.267612">
+        <ele>117.25</ele>
       </trkpt>
     </trkseg>
   </trk>

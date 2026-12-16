@@ -48,7 +48,7 @@
     <p class="taille25px">
         Bienvenue dans la forêt à belle vue ! Cette promenade vous emmène d'étape en étape
         avec l'équipe d'exploration. Touchez un point sur la carte pour découvrir ce que
-        les personnages ont à vous dire, puis laissez Boussolo vous guider vers la suite.
+        les personnages ont à vous dire, puis laissez Bivouac, le chef de l’expédition, vous guider vers la suite.
         [à compléter]
     </p>
     <a href="Vagabond-Air_Vivonne_Bellevue-Danlot.gpx" download class="btn-link btn-gpx">
@@ -65,7 +65,7 @@
         </li>
         <li class="taille25px">⏱️ <strong>Durée :</strong> Environ 1h 30 (boucle)</li>
         <li class="taille25px">🧩 <strong>Difficulté :</strong> [à compléter]/10</li>
-        <li class="taille25px">📏 <strong>Distance :</strong> 3,9 km (environ 60 m de dénivelé positif)</li>
+        <li class="taille25px">📏 <strong>Distance :</strong> 3,8 km (environ 60 m de dénivelé positif)</li>
         <li class="taille25px">♿ <strong>Accessibilité :</strong> [à compléter]</li>
         <li class="taille25px">👶<strong> Poussette : </strong> [à compléter]</li>
         <li class="taille25px">👁️ <strong>Panneau d'information :</strong> [à compléter]</li>
@@ -90,7 +90,7 @@
 
     <!-- Slugs de assets/js/equipe.js, séparés par des virgules -->
     <div class="contenu-equipe"
-         data-membres="explorax,boussolo,borne,ecorce,folaise,locomotrice,bivouac">
+         data-membres="bivouac,borne,ecorce,folaise,locomotrice">
         <p>🕵️ Équipe d’exploration – La forêt à belle vue</p>
     </div>
 </details>
@@ -112,65 +112,70 @@
 <!-- ➖ Supprimer un point : effacer son bloc en entier                  -->
 <!-- ✏️ Modifier un texte  : changer le texte entre <p> et </p>          -->
 <!--                                                                    -->
-<!-- Répliques courtes (1 à 2 phrases). Boussolo en dernier : il donne  -->
-<!-- la direction de l'étape suivante.                                  -->
+<!-- Répliques courtes (1 à 2 phrases). Bivouac en dernier : chef de   -->
+<!-- l'expédition, il donne la direction de l'étape suivante.          -->
 <!-- ================================================================== -->
  
-<div class="promenade-points" hidden>
+<div class="promenade-points" data-gpx="Vagabond-Air_Vivonne_Bellevue-Danlot.gpx" hidden>
+
+    <!-- Départ (placé au début du tracé GPX) -->
+    <div class="point" data-nom="Départ — Parking des terrains de foot" data-gps="46.43444332811538, 0.26785342293203485">
+        <p data-perso="bivouac">Bonjour à tous ! Aujourd’hui, c’est moi qui prends le commandement de cette expédition !</p>
+        <p data-perso="bivouac">Au programme : la forêt à belle vue, une balade tranquille d’environ 4 km. Première étape : l’avenue de Bellevue, à 400 m. Suivez-moi !</p>
+    </div>
 
     <!-- 1 -->
-    <div class="point" data-nom="Départ — Parking des terrains de foot" data-gps="46.43444332811538, 0.26785342293203485">
-        <p data-perso="explorax">Bienvenue dans la forêt à belle vue ! La boucle fait environ 4 km et revient ici.</p>
-        <p data-perso="boussolo">Première étape : l’avenue de Bellevue, à 400 m. Suivez-moi !</p>
+    <div class="point" data-nom="Avenue de Bellevue" data-gps="46.433583, 0.26985">
+        <p data-perso="borne">Attention, cette avenue est ouverte aux voitures : on marche bien au bord !</p>
+        <p data-perso="bivouac">Continuez environ 300 m : le sentier commence juste après.</p>
     </div>
 
     <!-- 2 -->
-    <div class="point" data-nom="Avenue de Bellevue" data-gps="46.433583, 0.26985">
-        <p data-perso="borne">Attention, cette avenue est ouverte aux voitures : on marche bien au bord !</p>
-        <p data-perso="boussolo">Continuez environ 300 m : le sentier commence juste après.</p>
+    <div class="point" data-nom="Début du sentier" data-gps="46.432963, 0.272594">
+        <p data-perso="ecorce">Fini le bitume, bonjour les arbres ! Regardez comme leurs troncs sont différents.</p>
+        <p data-perso="bivouac">Descendez tranquillement le sentier jusqu’au point le plus bas.</p>
     </div>
 
     <!-- 3 -->
-    <div class="point" data-nom="Début du sentier" data-gps="46.432963, 0.272594">
-        <p data-perso="ecorce">Fini le bitume, bonjour les arbres ! Regardez comme leurs troncs sont différents.</p>
-        <p data-perso="boussolo">Descendez tranquillement le sentier jusqu’au point le plus bas.</p>
+    <div class="point" data-nom="Point le plus bas" data-gps="46.433318, 0.2768">
+        <p data-perso="folaise">Nous sommes à environ 88 m d’altitude : le point le plus bas de la boucle.</p>
+        <p data-perso="bivouac">À partir d’ici, ça remonte doucement. Bientôt, le chemin longe la voie ferrée.</p>
     </div>
 
     <!-- 4 -->
-    <div class="point" data-nom="Point le plus bas" data-gps="46.433318, 0.2768">
-        <p data-perso="folaise">Nous sommes à environ 88 m d’altitude : le point le plus bas de la boucle.</p>
-        <p data-perso="boussolo">À partir d’ici, ça remonte doucement. Bientôt, le chemin longe la voie ferrée.</p>
+    <div class="point" data-nom="Le long de la voie ferrée" data-gps="46.434192, 0.278499">
+        <p data-perso="locomotrice">C’est la ligne Paris – Bordeaux ! On reste sur le chemin, loin des voies.</p>
+        <p data-perso="bivouac">Longez la voie sur environ 500 m, puis continuez jusqu’à Danlot.</p>
     </div>
 
     <!-- 5 -->
-    <div class="point" data-nom="Le long de la voie ferrée" data-gps="46.434192, 0.278499">
-        <p data-perso="locomotrice">C’est la ligne Paris – Bordeaux ! On reste sur le chemin, loin des voies.</p>
-        <p data-perso="boussolo">Longez la voie sur environ 500 m, puis continuez jusqu’à Danlot.</p>
+    <div class="point" data-nom="Danlot" data-gps="46.44038, 0.284687">
+        <p data-perso="borne">On rejoint la route de Danlot : prudence, les voitures passent ici.</p>
+        <p data-perso="bivouac">Remontez vers le carrefour de la route d’Iteuil.</p>
     </div>
 
     <!-- 6 -->
-    <div class="point" data-nom="Danlot" data-gps="46.44038, 0.284687">
-        <p data-perso="borne">On rejoint la route de Danlot : prudence, les voitures passent ici.</p>
-        <p data-perso="boussolo">Remontez vers le carrefour de la route d’Iteuil.</p>
+    <div class="point" data-nom="Carrefour de la route d’Iteuil" data-gps="46.441398, 0.280782">
+        <p data-perso="bivouac">Le point le plus au nord de la boucle ! Si vous voulez, faites une petite pause avant de repartir vers Vivonne.</p>
+        <p data-perso="bivouac">Direction la route de Charroux à Saint-Cyr.</p>
     </div>
 
     <!-- 7 -->
-    <div class="point" data-nom="Carrefour de la route d’Iteuil" data-gps="46.441398, 0.280782">
-        <p data-perso="explorax">Le point le plus au nord de la boucle ! Maintenant, on repart vers Vivonne.</p>
-        <p data-perso="boussolo">Direction la route de Charroux à Saint-Cyr.</p>
+    <div class="point" data-nom="Route de Charroux à Saint-Cyr" data-gps="46.439162, 0.27892">
+        <p data-perso="borne">Encore une route ouverte aux voitures : on marche au bord, en file indienne.</p>
+        <p data-perso="bivouac">Un peu plus loin, prenez le chemin de Grenive.</p>
     </div>
 
     <!-- 8 -->
-    <div class="point" data-nom="Route de Charroux à Saint-Cyr" data-gps="46.439162, 0.27892">
-        <p data-perso="borne">Encore une route ouverte aux voitures : on marche au bord, en file indienne.</p>
-        <p data-perso="boussolo">Un peu plus loin, prenez le chemin de Grenive.</p>
+    <div class="point" data-nom="Chemin de Grenive (retour)" data-gps="46.437728, 0.274288">
+        <p data-perso="bivouac">Dernier tronçon, vous avez presque bouclé la promenade ! Suivez le chemin de Grenive : il vous ramène vers le parking du départ.</p>
     </div>
 
-    <!-- 9 -->
-    <div class="point" data-nom="Chemin de Grenive (retour)" data-gps="46.437728, 0.274288">
-        <p data-perso="bivouac">Dernier tronçon ! Gardez un peu d’énergie pour la fin.</p>
-        <p data-perso="explorax">Bravo, vous avez presque bouclé la promenade !</p>
-        <p data-perso="boussolo">Suivez le chemin de Grenive : il vous ramène au parking du départ.</p>
+    <!-- Arrivée : pas de data-gps, elle est posée sur le dernier point du tracé GPX -->
+    <div class="point" data-arrivee data-nom="🏁 Arrivée — Bravo !">
+        <p data-perso="bivouac">Mission accomplie : 3,8 km à pied, bravo à toute l’équipe ! C’est l’heure de souffler : asseyez-vous, buvez un peu d’eau et profitez du calme.</p>
+        <p data-perso="ecorce">Avant de partir, jetez un dernier coup d’œil aux arbres : à bientôt dans la forêt !</p>
+        <p data-perso="bivouac">Le parking du départ est juste à côté. Merci d’avoir marché avec moi, à la prochaine expédition !</p>
     </div>
 
 </div>

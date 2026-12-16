@@ -486,6 +486,24 @@ summary {
     font-size: 14px;
 }
 
+/* Ronds 🚩 (départ) et 🏁 (arrivée) posés au début et à la fin du tracé GPX (map_promenade.js). */
+.marker-depart span {
+    background-color: #2e7d32;
+}
+
+.marker-arrivee span {
+    background-color: #1f2a44;
+}
+
+/* Tracé du parcours lu dans le fichier GPX (map_promenade.js, attribut data-gpx). */
+.trace-gpx {
+    stroke: #2e7d32;
+    stroke-width: 5px;
+    stroke-opacity: 0.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* Animation de changement de couleurs pour les éléments portant cette classe. */
 .multicolore {
     display: inline-block;
