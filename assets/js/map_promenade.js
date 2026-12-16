@@ -100,7 +100,7 @@ function creerFenetres() {
         '<div class="etape active">' +
             '<h2 class="dialogue-promenade-titre"></h2>' +
             '<div class="dialogue-promenade-repliques"></div>' +
-            '<button type="button" class="dialogue-promenade-fermer"></button>' +
+            '<button type="button" class="dialogue-promenade-fermer btn-accueil"></button>' +
         '</div>';
     dialogue.querySelector('button').textContent = texteRetour;
     dialogue.querySelector('button').addEventListener('click', fermerDialogue);

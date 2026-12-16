@@ -1019,7 +1019,7 @@ input[type="checkbox"]:hover {
 }
 
 /* Bouton "Retour à la carte" : dans le cadre beige, sous les répliques
-   (style vert des boutons de style.css) */
+   (rouge comme le bouton Accueil : classe .btn-accueil ajoutée par map_promenade.js) */
 .dialogue-promenade-fermer {
     display: block;
     margin: 20px auto 0;

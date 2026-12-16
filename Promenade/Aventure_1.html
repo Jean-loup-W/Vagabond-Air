@@ -51,7 +51,7 @@
         les personnages ont à vous dire, puis laissez Boussolo vous guider vers la suite.
         [à compléter]
     </p>
-    <a href="[à compléter].gpx" download class="btn-link btn-gpx">
+    <a href="Vagabond-Air_Vivonne_Bellevue-Danlot.gpx" download class="btn-link btn-gpx">
         Télécharger le parcours GPX
     </a>
 
@@ -59,22 +59,18 @@
 
     <h2>⚠️ À lire avant de commencer </h2>
     <ul style="text-align: left; display: inline-block;">
-        <li class="taille25px">📍 <strong>Départ :</strong> Place du Champ de Foire (GPS : 46.42687554801216, 0.26204302274737257)
-            <span onclick="copierGPS('46.42687554801216, 0.26204302274737257')" class="btn-copier-gps">📋</span>
-            <button type="button" class="btn-carte" onclick="afficherCarte(46.42687554801216, 0.26204302274737257)">🗺️ Voir le départ</button>
+        <li class="taille25px">📍 <strong>Départ :</strong> Parking près des terrains de foot, rue Pierre et Marie Curie, à Vivonne (GPS : 46.43444332811538, 0.26785342293203485)
+            <span onclick="copierGPS('46.43444332811538, 0.26785342293203485')" class="btn-copier-gps">📋</span>
+            <button type="button" class="btn-carte" onclick="afficherCarte(46.43444332811538, 0.26785342293203485)">🗺️ Voir le départ</button>
         </li>
-        <li class="taille25px">⏱️ <strong>Durée :</strong> Environ [à compléter]</li>
+        <li class="taille25px">⏱️ <strong>Durée :</strong> Environ 1h 30 (boucle)</li>
         <li class="taille25px">🧩 <strong>Difficulté :</strong> [à compléter]/10</li>
-        <li class="taille25px">📏 <strong>Distance :</strong> [à compléter] km</li>
+        <li class="taille25px">📏 <strong>Distance :</strong> 3,9 km (environ 60 m de dénivelé positif)</li>
         <li class="taille25px">♿ <strong>Accessibilité :</strong> [à compléter]</li>
         <li class="taille25px">👶<strong> Poussette : </strong> [à compléter]</li>
         <li class="taille25px">👁️ <strong>Panneau d'information :</strong> [à compléter]</li>
         <li class="taille25px">🗺️ <strong>Comment ça marche :</strong> Ouvrez la carte, touchez un point numéroté :
             un dialogue s'affiche. Le bouton en bas vous ramène à la carte.
-        </li>
-        <li class="taille25px">ℹ️ <strong id="Informations_importantes">Informations importantes :</strong> Vous pouvez, si
-            vous le souhaitez, copier les coordonnées GPS dans votre presse-papiers avec le bouton 📋, puis les entrer
-            dans Google Maps sans oublier d’enclencher l'itinéraire en marche à pied.
         </li>
         <li class="taille25px">📖<strong> Lisez bien tout : </strong>
             Attention à bien tout lire pour ne pas rater les informations importantes et les informations à propos de l'itinéraire.
@@ -94,7 +90,7 @@
 
     <!-- Slugs de assets/js/equipe.js, séparés par des virgules -->
     <div class="contenu-equipe"
-         data-membres="explorax,boussolo,vestigio,zedifice,locomotrice,bivouac,oceano,miam,archiva,ecume,urbania,batibloc">
+         data-membres="explorax,boussolo,borne,ecorce,folaise,locomotrice,bivouac">
         <p>🕵️ Équipe d’exploration – La forêt à belle vue</p>
     </div>
 </details>
@@ -118,141 +114,63 @@
 <!--                                                                    -->
 <!-- Répliques courtes (1 à 2 phrases). Boussolo en dernier : il donne  -->
 <!-- la direction de l'étape suivante.                                  -->
-<!-- ⚠️ Points d'EXEMPLE : coordonnées du parcours de Vivonne.          -->
 <!-- ================================================================== -->
  
 <div class="promenade-points" hidden>
 
     <!-- 1 -->
-    <div class="point" data-nom="Départ — Place du Champ de Foire" data-gps="46.42687554801216, 0.26204302274737257">
-        <p data-perso="explorax">Bienvenue dans la forêt à belle vue ! Prêts pour la promenade ?</p>
-        <p data-perso="boussolo">Première étape : la rue de la Brique, juste au-dessus. Suivez-moi !</p>
+    <div class="point" data-nom="Départ — Parking des terrains de foot" data-gps="46.43444332811538, 0.26785342293203485">
+        <p data-perso="explorax">Bienvenue dans la forêt à belle vue ! La boucle fait environ 4 km et revient ici.</p>
+        <p data-perso="boussolo">Première étape : l’avenue de Bellevue, à 400 m. Suivez-moi !</p>
     </div>
 
     <!-- 2 -->
-    <div class="point" data-nom="Rue de la Brique" data-gps="46.428131322230854, 0.26143575496232346">
-        <p data-perso="vestigio">Regardez ce vieux cadran solaire, il a plus de 400 ans !</p>
-        <p data-perso="boussolo">Direction la médiathèque, par le petit chemin près du poteau électrique.</p>
+    <div class="point" data-nom="Avenue de Bellevue" data-gps="46.433583, 0.26985">
+        <p data-perso="borne">Attention, cette avenue est ouverte aux voitures : on marche bien au bord !</p>
+        <p data-perso="boussolo">Continuez environ 300 m : le sentier commence juste après.</p>
     </div>
 
     <!-- 3 -->
-    <div class="point" data-nom="Médiathèque" data-gps="46.42855469293327, 0.26313110615525376">
-        <p data-perso="zedifice">Quelle belle bâtisse ! J'adore ses vieilles pierres.</p>
-        <p data-perso="boussolo">On file maintenant vers l'arrêt de bus de la gare.</p>
+    <div class="point" data-nom="Début du sentier" data-gps="46.432963, 0.272594">
+        <p data-perso="ecorce">Fini le bitume, bonjour les arbres ! Regardez comme leurs troncs sont différents.</p>
+        <p data-perso="boussolo">Descendez tranquillement le sentier jusqu’au point le plus bas.</p>
     </div>
 
     <!-- 4 -->
-    <div class="point" data-nom="Arrêt de bus (gare)" data-gps="46.426899042010234, 0.2647937017650899">
-        <p data-perso="locomotrice">Tchou tchou ! Ici passaient autrefois les trains.</p>
-        <p data-perso="boussolo">Prochain arrêt : le camping municipal, plus bas.</p>
+    <div class="point" data-nom="Point le plus bas" data-gps="46.433318, 0.2768">
+        <p data-perso="folaise">Nous sommes à environ 88 m d’altitude : le point le plus bas de la boucle.</p>
+        <p data-perso="boussolo">À partir d’ici, ça remonte doucement. Bientôt, le chemin longe la voie ferrée.</p>
     </div>
 
     <!-- 5 -->
-    <div class="point" data-nom="Camping municipal" data-gps="46.42490854390364, 0.2643077477150187">
-        <p data-perso="bivouac">Un coin parfait pour planter ma tente !</p>
-        <p data-perso="boussolo">Allons écouter l'eau couler à la source Marot.</p>
+    <div class="point" data-nom="Le long de la voie ferrée" data-gps="46.434192, 0.278499">
+        <p data-perso="locomotrice">C’est la ligne Paris – Bordeaux ! On reste sur le chemin, loin des voies.</p>
+        <p data-perso="boussolo">Longez la voie sur environ 500 m, puis continuez jusqu’à Danlot.</p>
     </div>
 
     <!-- 6 -->
-    <div class="point" data-nom="Source Marot" data-gps="46.42386067281923, 0.26572954220400047">
-        <p data-perso="oceano">Glou glou, l'eau est bien fraîche ici !</p>
-        <p data-perso="boussolo">Descendez jusqu'au parking en bas de la côte de Joriny.</p>
+    <div class="point" data-nom="Danlot" data-gps="46.44038, 0.284687">
+        <p data-perso="borne">On rejoint la route de Danlot : prudence, les voitures passent ici.</p>
+        <p data-perso="boussolo">Remontez vers le carrefour de la route d’Iteuil.</p>
     </div>
 
     <!-- 7 -->
-    <div class="point" data-nom="Parking en bas de la côte de Joriny" data-gps="46.42197920832331, 0.26087841469892">
-        <p data-perso="explorax">Petite pause pour souffler, la côte était raide !</p>
-        <p data-perso="boussolo">Le pont du Clain n'est plus très loin, tout droit.</p>
+    <div class="point" data-nom="Carrefour de la route d’Iteuil" data-gps="46.441398, 0.280782">
+        <p data-perso="explorax">Le point le plus au nord de la boucle ! Maintenant, on repart vers Vivonne.</p>
+        <p data-perso="boussolo">Direction la route de Charroux à Saint-Cyr.</p>
     </div>
 
     <!-- 8 -->
-    <div class="point" data-nom="Pont du Clain" data-gps="46.42191139877297, 0.25945825616502477">
-        <p data-perso="ecume">Penchez-vous : vous voyez les remous de la rivière ?</p>
-        <p data-perso="boussolo">Longeons l'eau jusqu'au club de canoë-kayak.</p>
+    <div class="point" data-nom="Route de Charroux à Saint-Cyr" data-gps="46.439162, 0.27892">
+        <p data-perso="borne">Encore une route ouverte aux voitures : on marche au bord, en file indienne.</p>
+        <p data-perso="boussolo">Un peu plus loin, prenez le chemin de Grenive.</p>
     </div>
 
     <!-- 9 -->
-    <div class="point" data-nom="Club de canoë-kayak de Vivonne" data-gps="46.423417375784766, 0.2586011352496102">
-        <p data-perso="oceano">Qui veut une balade en canoë ? Moi, je nage !</p>
-        <p data-perso="boussolo">Remontez vers la maison noble, le château n'est pas loin.</p>
-    </div>
-
-    <!-- 10 -->
-    <div class="point" data-nom="Maison noble (château)" data-gps="46.42533251498941, 0.2583611730199385">
-        <p data-perso="archiva">Ce château cache sûrement de vieux secrets.</p>
-        <p data-perso="boussolo">Un panneau vous attend juste à côté, allez le lire !</p>
-    </div>
-
-    <!-- 11 -->
-    <div class="point" data-nom="Panneau près du château" data-gps="46.42559814059702, 0.25812465942050145">
-        <p data-perso="archiva">Les panneaux, c'est ma bibliothèque en plein air !</p>
-        <p data-perso="boussolo">Cap sur la mairie et son vieux pont.</p>
-    </div>
-
-    <!-- 12 -->
-    <div class="point" data-nom="Mairie / vieux pont" data-gps="46.42607359302651, 0.25847393836626037">
-        <p data-perso="batibloc">Ce pont tient debout depuis des siècles, du solide !</p>
-        <p data-perso="boussolo">Montez maintenant vers l'impasse Saint-Michel.</p>
-    </div>
-
-    <!-- 13 -->
-    <div class="point" data-nom="Impasse Saint-Michel" data-gps="46.42604879140079, 0.2594173856751562">
-        <p data-perso="urbania">Une petite ruelle bien cachée, j'adore !</p>
-        <p data-perso="boussolo">Continuez jusqu'au carrefour de l'ancienne poste.</p>
-    </div>
-
-    <!-- 14 -->
-    <div class="point" data-nom="Ancienne poste / carrefour" data-gps="46.42562121726336, 0.26011864984794136">
-        <p data-perso="explorax">Ici, on envoyait les lettres il y a bien longtemps.</p>
-        <p data-perso="boussolo">L'hôtel Saint-Georges est juste à côté.</p>
-    </div>
-
-    <!-- 15 -->
-    <div class="point" data-nom="Hôtel Saint-Georges" data-gps="46.42586287272615, 0.2607105565411056">
-        <p data-perso="zedifice">Regardez ces fenêtres, quelle élégance !</p>
-        <p data-perso="boussolo">Cherchez maintenant le grand portail de la maison Dorlacq.</p>
-    </div>
-
-    <!-- 16 -->
-    <div class="point" data-nom="Maison Dorlacq / grand portail" data-gps="46.425494891848835, 0.26065598825158537">
-        <p data-perso="batibloc">Un portail pareil, ça ne se construit pas en un jour !</p>
-        <p data-perso="boussolo">Rejoignez le parking de l'avenue Henri Petonnet.</p>
-    </div>
-
-    <!-- 17 -->
-    <div class="point" data-nom="Parking Av. Henri Petonnet" data-gps="46.42533798640422, 0.2611172312864706">
-        <p data-perso="miam">Quelqu'un a pensé au goûter ? J'ai faim !</p>
-        <p data-perso="boussolo">Après le goûter, direction l'ancien prieuré, rue des Halles.</p>
-    </div>
-
-    <!-- 18 -->
-    <div class="point" data-nom="Ancien prieuré / rue des Halles" data-gps="46.425541817757896, 0.26261226949522637">
-        <p data-perso="vestigio">Des moines vivaient ici autrefois, chut !</p>
-        <p data-perso="boussolo">Rendez-vous au monument aux morts.</p>
-    </div>
-
-    <!-- 19 -->
-    <div class="point" data-nom="Monument aux morts" data-gps="46.4262193777012, 0.26116547811002194">
-        <p data-perso="archiva">Prenons un instant pour lire les noms gravés.</p>
-        <p data-perso="boussolo">L'église Saint-Georges est juste en face.</p>
-    </div>
-
-    <!-- 20 -->
-    <div class="point" data-nom="Église Saint-Georges" data-gps="46.42602919382759, 0.260965203181814">
-        <p data-perso="zedifice">Levez la tête : quel clocher magnifique !</p>
-        <p data-perso="boussolo">On passe devant le restaurant Ravaillac ensuite.</p>
-    </div>
-
-    <!-- 21 -->
-    <div class="point" data-nom="Restaurant Ravaillac" data-gps="46.426516236118125, 0.2612679248658945">
-        <p data-perso="miam">Ça sent bon par ici… on s'arrête manger ?</p>
-        <p data-perso="boussolo">Pas encore, Miam ! Dernière étape : la rivière le Palais.</p>
-    </div>
-
-    <!-- 22 -->
-    <div class="point" data-nom="Arrivée — Rivière le Palais" data-gps="46.426803463949085, 0.2618128947466089">
-        <p data-perso="explorax">Bravo, vous avez terminé la promenade !</p>
-        <p data-perso="boussolo">C'est l'arrivée : plus besoin de boussole, profitez de la vue !</p>
+    <div class="point" data-nom="Chemin de Grenive (retour)" data-gps="46.437728, 0.274288">
+        <p data-perso="bivouac">Dernier tronçon ! Gardez un peu d’énergie pour la fin.</p>
+        <p data-perso="explorax">Bravo, vous avez presque bouclé la promenade !</p>
+        <p data-perso="boussolo">Suivez le chemin de Grenive : il vous ramène au parking du départ.</p>
     </div>
 
 </div>
