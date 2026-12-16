@@ -13,7 +13,7 @@ const HASH_MOT_DE_PASSE_VIP = "de5cb8bc262a7fe8b1469ed1cff0d3937952b276226ca8cb8
 // - guard.js  : vient lire cette liste pour autoriser ou refuser le VIP sur la page.
 export const PAGES_BETA = [
     { nom: "Saveur & Festivité",  chemin: "/saveur-festivite/",     vip: false },
-    { nom: "Promenade champêtre", chemin: "/Promenade/Index.html",  vip: true  },
+    { nom: "Promenade champêtre", chemin: "/Promenade/",            vip: true  },
     { nom: "Réalité Augmentée",   chemin: "/test/R_Augmentée.html", vip: false },
 ];
 
@@ -21,15 +21,24 @@ const MESSAGE_AUCUN_ACCES = "Vous n'avez pas encore d'accès, rien n'a été mis
 
 const VIP_CONFIGURE = !SECRET_VIP_TOKEN.startsWith("[") && !HASH_MOT_DE_PASSE_VIP.startsWith("[");
 
+// Stockage interdit (iPhone avec cookies bloqués, navigation privée) : on considère simplement « pas d'accès ».
 function estAdmin() {
-    if (sessionStorage.getItem("simuler_joueur") === "true") return false;
-    return localStorage.getItem("beta_auth") === SECRET_ADMIN_TOKEN;
+    try {
+        if (sessionStorage.getItem("simuler_joueur") === "true") return false;
+        return localStorage.getItem("beta_auth") === SECRET_ADMIN_TOKEN;
+    } catch (e) {
+        return false;
+    }
 }
 
 function estVip() {
-    if (sessionStorage.getItem("simuler_joueur") === "true") return false;
-    const simulationVipActive = estAdmin() && sessionStorage.getItem("simuler_vip") === "true";
-    return (VIP_CONFIGURE && localStorage.getItem("beta_auth") === SECRET_VIP_TOKEN) || simulationVipActive;
+    try {
+        if (sessionStorage.getItem("simuler_joueur") === "true") return false;
+        const simulationVipActive = estAdmin() && sessionStorage.getItem("simuler_vip") === "true";
+        return (VIP_CONFIGURE && localStorage.getItem("beta_auth") === SECRET_VIP_TOKEN) || simulationVipActive;
+    } catch (e) {
+        return false;
+    }
 }
 
 function estAutorise() {
@@ -99,6 +108,14 @@ function supprimerAcces() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Sans stockage (iPhone avec cookies bloqués, navigation privée), les outils admin ne peuvent pas marcher : on ne fait rien.
+    try {
+        sessionStorage.getItem("simuler_joueur");
+        localStorage.getItem("beta_auth");
+    } catch (e) {
+        return;
+    }
+
     const estPageBeta = window.location.pathname.endsWith("/beta.html");
     const autorise = estAutorise();
 

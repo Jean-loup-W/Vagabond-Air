@@ -11,6 +11,15 @@ const listeThemes = [
     }
 ];
 
+// Lecture / écriture protégées : sur iPhone (cookies bloqués, navigation privée),
+// le localStorage peut être interdit et ferait planter le thème.
+function lireStatutTheme() {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+}
+function ecrireStatutTheme(valeur) {
+    try { localStorage.setItem("theme", valeur); } catch (e) { /* stockage indisponible */ }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const maintenant = new Date();
     const anneeActuelle = maintenant.getFullYear();
@@ -42,15 +51,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Gestion du localStorage (0 = désactivé, 1 = activé)
-    let statutTheme = localStorage.getItem("theme");
+    let statutTheme = lireStatutTheme();
 
     if (!enPeriodeDeTheme) {
-        localStorage.setItem("theme", "1");
+        ecrireStatutTheme("1");
         statutTheme = "1";
     } else {
         if (statutTheme === null) {
             statutTheme = "1";
-            localStorage.setItem("theme", "1");
+            ecrireStatutTheme("1");
         }
     }
 
@@ -131,11 +140,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. Gestion du clic sur le bouton interrupteur
     if (boutonToggle && enPeriodeDeTheme) {
         boutonToggle.addEventListener("click", () => {
-            const valeurActuelle = localStorage.getItem("theme");
+            const valeurActuelle = lireStatutTheme();
             if (valeurActuelle === "1") {
-                localStorage.setItem("theme", "0");
+                ecrireStatutTheme("0");
             } else {
-                localStorage.setItem("theme", "1");
+                ecrireStatutTheme("1");
             }
             window.location.reload();
         });

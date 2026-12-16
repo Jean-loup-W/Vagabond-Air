@@ -25,7 +25,9 @@
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         // Affiche tous les conteneurs si la langue est 'en'
-        if (localStorage.getItem('vagabond-air-langue') === 'en') {
+        let langueEnregistree = null;
+        try { langueEnregistree = localStorage.getItem('vagabond-air-langue'); } catch (e) { /* stockage interdit */ }
+        if (langueEnregistree === 'en') {
             const tousLesPanneaux = document.querySelectorAll('[id^="bulle-panneau-"]');
             tousLesPanneaux.forEach(panneau => {
                 panneau.style.display = 'block';

@@ -63,7 +63,9 @@
 
 <script>
     // On vérifie si la langue enregistrée dans le navigateur est l'anglais
-    if (localStorage.getItem('vagabond-air-langue') === 'en') {
+    let langueEnregistree = null;
+    try { langueEnregistree = localStorage.getItem('vagabond-air-langue'); } catch (e) { /* stockage interdit */ }
+    if (langueEnregistree === 'en') {
         const p = document.getElementById('message-anglais');
         p.style.display = 'block';
         p.textContent = "Welcome, international players! 🥰";
