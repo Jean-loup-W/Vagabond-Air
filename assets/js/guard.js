@@ -9,7 +9,7 @@ const VIP_CONFIGURE = !SECRET_VIP_TOKEN.startsWith("[");
 // Configuration des accès par page (par défaut à false pour les VIP)
 const PAGES_PROTEGEES = [
     { chemin: "/saveur-festivite/",       vip: false },
-    { chemin: "/Promenade/Index.html",    vip: false },
+    { chemin: "/Promenade/Index.html",    vip: true  },
     { chemin: "/test/R_Augmentée.html",   vip: false }
 ];
 
