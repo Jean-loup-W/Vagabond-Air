@@ -286,7 +286,21 @@ function normaliserPoint(p) {
 // afficherCarte()           → tous les points de la page (avec dialogues)
 // afficherCarte(lat, lng)   → un seul point, comme map.js
 // afficherCarte([points])   → liste de points, comme map.js
+// La position n'est demandée qu'à la première ouverture d'une carte
+var suiviPositionLance = false;
+function demarrerSuiviPosition() {
+    if (suiviPositionLance || !navigator.geolocation) return;
+    suiviPositionLance = true;
+    navigator.geolocation.watchPosition(function (position) {
+        userPosition = position;
+        mettreAJourPosition();
+    }, function (err) {
+        console.warn('Géolocalisation indisponible :', err.message);
+    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 5000 });
+}
+
 function afficherCarte(pointsOuLat, lng) {
+    demarrerSuiviPosition();
     var points;
     if (pointsOuLat === undefined) {
         points = lirePointsDeLaPage();
@@ -379,14 +393,6 @@ document.addEventListener('keydown', function (e) {
     else if (ui.carteModal.classList.contains('active')) fermerCarte();
 });
 
-if (navigator.geolocation) {
-    navigator.geolocation.watchPosition(function (position) {
-        userPosition = position;
-        mettreAJourPosition();
-    }, function (err) {
-        console.warn('Géolocalisation indisponible :', err.message);
-    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 5000 });
-}
 
 window.afficherCarte = afficherCarte;
 window.fermerCarte = fermerCarte;

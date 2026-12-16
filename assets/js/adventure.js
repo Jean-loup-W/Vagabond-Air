@@ -2,6 +2,10 @@ import { suivant } from './core.js';
 
 const ACCESS_KEY = 'abc4d8cb-60ec-43a1-90b7-ebdba3b006a2';
 
+// Passe à true à la victoire : la sauvegarde automatique s'arrête, sinon
+// taper un commentaire sur l'écran de victoire réenregistrerait les réponses.
+let aventureTerminee = false;
+
 /**
  * config = {
  *   parcours: string,
@@ -51,6 +55,7 @@ export function preparerEnvoiCommentaire(form, parcours) {
 }
 
 function afficherVictoire(config) {
+    aventureTerminee = true;
     effacerSauvegarde(config);
     document.querySelectorAll('.etape').forEach(e => { e.style.display = 'none'; });
 
@@ -127,6 +132,7 @@ export function activerSauvegardeAutomatique(config) {
     const cle = cleStorage(config.parcours);
 
     const sauvegarder = () => {
+        if (aventureTerminee) return;
         const reponses = {};
         document.querySelectorAll('input[id^="Q"]:not([type="hidden"])').forEach(champ => {
             reponses[champ.id] = champ.value;

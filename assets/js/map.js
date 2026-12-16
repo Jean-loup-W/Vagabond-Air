@@ -48,7 +48,22 @@
         });
     }
 
+    // La position n'est demandée qu'à la première ouverture d'une carte
+    // (et pas dès l'arrivée sur la page).
+    var suiviPositionLance = false;
+    function demarrerSuiviPosition() {
+        if (suiviPositionLance || !navigator.geolocation) return;
+        suiviPositionLance = true;
+        navigator.geolocation.watchPosition(function (position) {
+            userPosition = position;
+            mettreAJourPosition();
+        }, function (err) {
+            console.warn('Géolocalisation indisponible :', err.message);
+        }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 5000 });
+    }
+
     function afficherCarte(pointsOuLat, lng) {
+        demarrerSuiviPosition();
         var points = (Array.isArray(pointsOuLat) ? pointsOuLat : [lng !== undefined ? [pointsOuLat, lng] : pointsOuLat])
             .map(normaliserPoint);
 
@@ -88,14 +103,6 @@
         if (e.key === 'Escape' && modal.classList.contains('active')) fermerCarte();
     });
 
-    if (navigator.geolocation) {
-        navigator.geolocation.watchPosition(function (position) {
-            userPosition = position;
-            mettreAJourPosition();
-        }, function (err) {
-            console.warn('Géolocalisation indisponible :', err.message);
-        }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 5000 });
-    }
 
     window.afficherCarte = afficherCarte;
     window.fermerCarte = fermerCarte;

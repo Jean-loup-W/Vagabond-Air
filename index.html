@@ -11,6 +11,8 @@
     <script type="module" src="/assets/js/core.js"></script>
     <script type="module" src="/assets/js/equipe.js"></script>
     <script type="module" src="/assets/js/translations.js"></script>
+    <!-- preparerEnvoiCommentaire (formulaire de commentaire) -->
+    <script type="module" src="/assets/js/adventure.js"></script>
     <meta name="description" content="Découvrez nos parcours de jeux de piste et chasses au trésor interactives. Explorez le patrimoine et l'histoire locale en vous amusant !">
 
     <!-- thèmes spéciaux -->
@@ -82,16 +84,18 @@
         <summary>💬 Laissez-moi un commentaire sur votre experience globale !</summary>
     <div class="ecran-victoire__commentaire">
             
-            <form action="https://api.web3forms.com/submit" method="POST" onsubmit="return preparerEnvoiCommentaire(this, '${config.parcours}')">
+            <form action="https://api.web3forms.com/submit" method="POST" onsubmit="return preparerEnvoiCommentaire(this, this.Experience.value)">
                 <input type="hidden" name="access_key" value="abc4d8cb-60ec-43a1-90b7-ebdba3b006a2">
             <input type="hidden" name="from_name" value="Vagabond'Air - Commentaire globale">
+                <input type="hidden" name="subject" id="commentaire-subject">
                 <div class="champ-formulaire">Experience :<br>
                     <select name="Experience" required>
                         <option value="Vivonne">Parcours de Vivonne</option>
                         <option value="Celle-Lévescault">Parcours de Celle-Lévescault</option>
-                        <option value="Vivonne">Proposition / idée</option>
+                        <option value="Proposition / idée">Proposition / idée</option>
                         <option value="Autre">Autre</option>
                     </select>
+                </div>
             <div class="champ-formulaire">Pseudo :<br>
                     <input type="text" name="pseudo" required>
                 </div>
@@ -103,6 +107,7 @@
                 </div>
                 <button type="submit">Envoyer</button>
             </form>
+    </div>
 </details>
     
     <details>

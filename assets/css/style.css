@@ -130,7 +130,7 @@ input:focus {
 }
 
 /* Petit indice affiché à côté du champ de réponse. */
-#info-reponse {
+.info-reponse {
     font-size: 0.85em;
     color: #666;
     font-style: italic;
@@ -258,14 +258,9 @@ summary {
         margin: 10px 0;
     }
 
-    #info-reponse {
+    .info-reponse {
         display: block; /* Place l'indice sous le champ sur petit écran. */
         margin: 5px 0 15px 0;
-    }
-
-    #taille25px {
-        /* Réduit la classe de texte concernée pour éviter un débordement mobile. */
-        font-size: 19px !important;
     }
     
 }

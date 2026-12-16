@@ -10,7 +10,6 @@
     <script type="module" src="../assets/js/celle.js"></script>
             <script type="module" src="../assets/js/translations.js"></script>
     <meta name="robots" content="noindex, nofollow">
-    <script type="module" src="/assets/js/beta-tools.js"></script>
 
     <!-- vercel analytics bidule -->
     <script>
@@ -110,7 +109,7 @@
     </div>
 
     <div class="zone-reponse">2 - Réponse : <input type="text" id="Q2"></div>
-    <span id="info-reponse">Écrivez le nombre en chiffres (ex : 6)</span>
+    <span class="info-reponse">Écrivez le nombre en chiffres (ex : 6)</span>
     <p><span class="nom-perso">Explorax</span> – Une question digne de tes talents, Étymo ! Bon, maintenant nous allons là où Boussolo nous porte. Boussolo, dis-nous où nous diriger ?</p>
     <p><span class="nom-perso">Boussolo</span> – Merci pour la parole ! Maintenant, vous pouvez continuer de monter la rue et arriver au lavoir. Voici, dans le doute, les coordonnées GPS même si, normalement, vous n'en avez pas besoin : 46.42574373867245, 0.18707996558867737 <span onclick="copierGPS('46.42574373867245, 0.18707996558867737')" style="cursor:pointer; display:inline-block; vertical-align:middle; margin-left:5px;">📋</span></p>
     <button type="button" class="btn-carte" onclick="afficherCarte(46.42574373867245, 0.18707996558867737)">🗺️ Voir la carte</button>
@@ -225,7 +224,7 @@
     </div>
 </div>
 
-    <div class="zone-reponse">5 - Réponse : <input type="text" id="Q5"></div> <span id="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
+    <div class="zone-reponse">5 - Réponse : <input type="text" id="Q5"></div> <span class="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
     <p><span class="nom-perso">Explorax</span> – C'est une bonne quest...</p>
     <p><span class="nom-perso">Z'édifice</span> – Attends ! Avant de partir, je voudrais poser une deuxième question car juste à droite du lavoir, j'ai repéré une meule et un panneau, et je voudrais vous poser une deuxième question : combien d'huileries Celle-Lévescault possédait-elle jusqu'aux années 1940 ?</p>
    
@@ -252,7 +251,7 @@
     <p><span class="nom-perso">Explorax</span> – Merci de m'avoir coupé la parole, ça fait toujours plaisir... Bref, merci pour cette question pertinente Z'édifice. Nous allons pouvoir continuer. Boussolo, peux-tu nous dire où aller ?</p>
     <p><span class="nom-perso">Boussolo</span> – Oui bien sûr ! Nous allons maintenant monter le petit chemin à notre gauche avec les escaliers, puis tourner à gauche. Vous arriverez en bas de la rue, au niveau de l'église. GPS : 46.42558993285124, 0.18817012039933564. <span onclick="copierGPS('46.42558993285124, 0.18817012039933564')" style="cursor:pointer; display:inline-block; vertical-align:middle; margin-left:5px;">📋</span></p>
     <button type="button" class="btn-carte" onclick="afficherCarte(46.42558993285124, 0.18817012039933564)">🗺️ Voir la carte</button>
-    <p>♿<i>– Si l'un de nos aventuriers est une personne à mobilité réduite, vous pouvez tout simplement descendre la grand rue (la rue principale) et vous arriverez également à l'église.</p></i>
+    <p>♿<i>– Si l'un de nos aventuriers est une personne à mobilité réduite, vous pouvez tout simplement descendre la grand rue (la rue principale) et vous arriverez également à l'église.</i></p>
     <div class="navigation">
         <button onclick="quitterVersAccueil()" class="btn-accueil">Accueil</button>
         <button onclick="retour(4)" class="btn-retour">Retour</button>
@@ -271,7 +270,7 @@
     <p><span class="nom-perso">C</span> – un cheval.</p>
     <p><span class="nom-perso">D</span> – un coq.</p>
     <p><span class="nom-perso">E</span> – un cochon.</p>
-    <div class="zone-reponse">7 - Réponse : <input type="text" id="Q7"></div> <span id="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
+    <div class="zone-reponse">7 - Réponse : <input type="text" id="Q7"></div> <span class="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
     <p><span class="nom-perso">Explorax</span> – Bah c'est évident, c'est un cochon ! Tout le monde sait que les cochons adorent voler face au vent pour indiquer le nord !</p>
     <p><span class="nom-perso">Boussolo</span> – Mais qu'est-ce que tu racontes ? Tu trouves que la girouette a une tête de cochon ?</p>
     <p><span class="nom-perso">Explorax</span> – Oh bah ça va, on n'a même plus le droit de rigoler !</p>
@@ -300,7 +299,7 @@
     <p><span class="nom-perso">B</span> – Le laurier</p>
     <p><span class="nom-perso">C</span> – Le sapin</p>
     <p><span class="nom-perso">D</span> – Le chêne</p>
-    <div class="zone-reponse">8 - Réponse : <input type="text" id="Q8"></div> <span id="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
+    <div class="zone-reponse">8 - Réponse : <input type="text" id="Q8"></div> <span class="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
     <p><span class="nom-perso">Explorax</span> – Petite information : cette branche représente le symbole de l'immortalité. Une fois la minute de silence terminée, Boussolo, où allons-nous ?</p>
     <p><span class="nom-perso">Boussolo</span> – Bien sûr, nous irons juste après derrière la mairie. Pour s'y rendre, traversez la route et prenez le petit chemin à droite. Une fois dans ce petit chemin, à votre droite, vous apercevrez un panneau et je crois que Écolo, qui n'a jamais posé de question jusqu'à présent, a une idée. Voici le GPS : 46.42627041059579, 0.18851792636246675. <span onclick="copierGPS('46.42627041059579, 0.18851792636246675')" style="cursor:pointer; display:inline-block; vertical-align:middle; margin-left:5px;">📋</span></p>
     <button type="button" class="btn-carte" onclick="afficherCarte(46.42627041059579, 0.18851792636246675)">🗺️ Voir la carte</button>
@@ -349,7 +348,7 @@
 </div>
 
 
-    <div class="zone-reponse">9 - Réponse : <input type="text" id="Q9"></div> <span id="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
+    <div class="zone-reponse">9 - Réponse : <input type="text" id="Q9"></div> <span class="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
     <p><span class="nom-perso">Explorax</span> – Personnellement je trouve ça très simple, c'est écrit en énorme sur le panneau.</p>
     <p><span class="nom-perso">Écolo</span> – Oui oui, mais en attendant, les cochons, ça n'aime pas voler.</p>
     <p><span class="nom-perso">Explorax</span> – Est-ce que c'était vraiment la peine de remettre ça sur la table... Bon, laissons tomber cette histoire. J'avais dit que j'arrêtais ma carrière d'humoriste. Donc maintenant, nous allons pouvoir nous diriger vers l'étape suivante, si je ne me trompe pas, c'est le parc. N'est-ce pas Boussolo ?</p>
@@ -381,7 +380,7 @@
     <p><span class="nom-perso">B</span> – Juillet 1990 </p>
     <p><span class="nom-perso">C</span> – Janvier 1990 </p>
     <p><span class="nom-perso">D</span> – Juin 1990 </p>
-    <div class="zone-reponse">10 - Réponse : <input type="text" id="Q10"></div> <span id="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
+    <div class="zone-reponse">10 - Réponse : <input type="text" id="Q10"></div> <span class="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
     <p><span class="nom-perso">Explorax</span> – Moi, j'ai déniché la date personnellement ! Elle est bien cachée... Bon, maintenant, nous allons continuer notre péripétie. Boussolo, peux-tu nous dire où notre quête d'aventuriers nous emmènera ?</p>
     <p><span class="nom-perso">Boussolo</span> – Eh bien, braves aventuriers, continuez de traverser l'herbe en direction de l'aire de jeux et tournez à droite avant d'y entrer, pour passer à côté de la barrière qui empêche les voitures de passer. Petite information : si vous vous mettez de l'autre côté de la route et que vous regardez au loin, vous apercevrez un château. Il s'agit du Château de Cellevezais ! Ensuite, vous pouvez continuer votre chemin en tournant à droite. Empruntez le pont et arrêtez-vous au bout. Je crois apercevoir Bâtibloc ! Voici les coordonnées GPS : 46.426734412280624, 0.19087716371132576. <span onclick="copierGPS('46.426734412280624, 0.19087716371132576')" style="cursor:pointer; display:inline-block; vertical-align:middle; margin-left:5px;">📋</span></p>
     <button type="button" class="btn-carte" onclick="afficherCarte(46.426734412280624, 0.19087716371132576)">🗺️ Voir la carte</button>
@@ -421,7 +420,7 @@
 </div>
 
     <div class="zone-reponse">11 - Réponse : <input type="text" id="Q11"></div>
-    <span id="info-reponse">Répondez en chiffres (ex : 42)</span>
+    <span class="info-reponse">Répondez en chiffres (ex : 42)</span>
     <p><span class="nom-perso">Bâtibloc</span> – Rien que d'entendre ton énigme, ça me fatigue déjà... Avant que vous partiez pour la prochaine étape, je voudrais vous poser une deuxième question. Pour pouvoir y répondre, commencez par retourner sur le pont et prenez le micro-passage à gauche. N'allez pas trop loin, il suffit juste que vous voyiez le côté du pont. Et puis, si l'herbe est mouillée et que vous vous salissez, c'est pas mon problème !</p>
     <p><span class="nom-perso">Explorax</span> – Sinon, penchez juste la tête sur le côté, par-dessus la barrière ! Mais faites attention à ne pas tomber, ce serait bête d'avoir un accident...</p>
     <p><span class="nom-perso">Bâtibloc</span> – Donc, voici ma question : combien de becs triangulaires pouvez-vous observer ?</p>
@@ -525,7 +524,7 @@
     <p><span class="nom-perso">Réponse B</span> - ...le seul vestige de cet ancien château.</p>
     <p><span class="nom-perso">Réponse C</span> - ...une simple tour que les enfants utilisaient comme une telle.</p>
     <p><span class="nom-perso">Réponse D</span> - ...l'un des derniers vestiges d'un château.</p>
-    <div class="zone-reponse">15 - Réponse : <input type="text" id="Q15"></div> <span id="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
+    <div class="zone-reponse">15 - Réponse : <input type="text" id="Q15"></div> <span class="info-reponse">Écrivez la lettre correspondante (ex : P)</span>
     <p><span class="nom-perso">Explorax</span> – Merci pour cette dernière question Manooris ! Je vais maintenant prévenir Bâtibloc que nous avons terminé pour qu'il me donne la réponse à ses deux questions.</p>
     <p><span class="nom-perso">Explorax</span> – Ça y est, j'ai la réponse de Bâtibloc. Je ne m'attendais pas à une telle réponse sur sa deuxième question !</p>
     <div class="navigation">
