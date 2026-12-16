@@ -35,14 +35,13 @@ export function basculerBulle(elementNuage) {
     if (bulle) bulle.classList.toggle('active');
 }
 
+// Signalement de bug. Les "name" des champs sont les catégories du mail reçu,
+// dans l'ordre du formulaire : Pseudo, Parcours, Objet, Message, email.
+// Ici on ne prépare que le sujet du mail : « 🚩 Bug – Vivonne – objet ».
 export function preparerEnvoiBug(form) {
-    const parcours = form.parcours.value;
-    const pseudo = form.pseudo.value.trim();
-    const bug = form.message.value.trim();
-    const objetSaisi = form.objet_saisi.value.trim();
-    const objetFinal = objetSaisi !== "" ? objetSaisi : "Signalement de bug";
-    form.querySelector('#bug-subject').value = `🚩 ${parcours} - ${objetFinal}`;
-    form.message.value = `${pseudo} 🚩\n\n${bug}`;
+    const parcours = form.Parcours.value;
+    const objet = form.Objet.value.trim() || "Signalement de bug";
+    form.querySelector('[name="subject"]').value = `🚩 Bug – ${parcours} – ${objet}`;
     setTimeout(() => form.reset(), 100);
     return true;
 }

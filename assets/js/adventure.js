@@ -45,11 +45,13 @@ export function verifierAventure(config) {
     }
 }
 
-export function preparerEnvoiCommentaire(form, parcours) {
-    const pseudo = form.pseudo.value.trim();
-    const commentaire = form.message.value.trim();
-    form.querySelector('#commentaire-subject').value = `🗣️ ${pseudo} - ${parcours}`;
-    form.message.value = `${parcours} ${pseudo}\n\n${commentaire}`;
+// Commentaire. Les "name" des champs sont les catégories du mail reçu,
+// dans l'ordre du formulaire : Pseudo, Parcours, Message, email.
+// Ici on ne prépare que le sujet du mail : « 💬 Vivonne – pseudo ».
+export function preparerEnvoiCommentaire(form) {
+    const pseudo = form.Pseudo.value.trim();
+    const parcours = form.Parcours.value;
+    form.querySelector('[name="subject"]').value = `💬 ${parcours} – ${pseudo}`;
     setTimeout(() => form.reset(), 100);
     return true;
 }
@@ -70,15 +72,16 @@ function afficherVictoire(config) {
         </div>
         <div class="ecran-victoire__commentaire">
             <p style="text-align:center;"><strong>💬 Laissez-moi un commentaire sur votre aventure !</strong></p>
-            <form action="https://api.web3forms.com/submit" method="POST" onsubmit="return preparerEnvoiCommentaire(this, '${config.parcours}')">
+            <form action="https://api.web3forms.com/submit" method="POST" onsubmit="return preparerEnvoiCommentaire(this)">
                 <input type="hidden" name="access_key" value="${ACCESS_KEY}">
-                <input type="hidden" name="from_name" value="Vagabond'Air - Commentaire ${config.parcours}">
-                <input type="hidden" name="subject" id="commentaire-subject">
+                <input type="hidden" name="from_name" value="Vagabond'Air - Commentaire">
+                <input type="hidden" name="subject">
                 <div class="champ-formulaire">Pseudo :<br>
-                    <input type="text" name="pseudo" required>
+                    <input type="text" name="Pseudo" required>
                 </div>
+                <input type="hidden" name="Parcours" value="${config.parcours}">
                 <div class="champ-formulaire">Commentaire :<br>
-                    <textarea name="message" rows="5" required></textarea>
+                    <textarea name="Message" rows="5" required></textarea>
                 </div>
                 <div class="champ-formulaire">E-mail (facultatif) :<br>
                     <input type="email" name="email">

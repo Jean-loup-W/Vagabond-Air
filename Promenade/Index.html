@@ -59,19 +59,19 @@
             <form action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="abc4d8cb-60ec-43a1-90b7-ebdba3b006a2">
                 <input type="hidden" name="from_name" value="Vagabond'Air - Commentaire promenade">
-                <input type="hidden" name="subject" value="🗣️ Commentaire - Promenade">
+                <input type="hidden" name="subject" value="💬 Commentaire - Promenade">
+                <div class="champ-formulaire">Pseudo :<br>
+                    <input type="text" name="Pseudo" required>
+                </div>
                 <div class="champ-formulaire">Expérience :<br>
-                    <select name="Experience" required>
+                    <select name="Parcours" required>
                         <option value="La forêt à belle vue">La forêt à belle vue</option>
                         <option value="Proposition / idée">Proposition / idée</option>
                         <option value="Autre">Autre</option>
                     </select>
                 </div>
-                <div class="champ-formulaire">Pseudo :<br>
-                    <input type="text" name="pseudo" required>
-                </div>
                 <div class="champ-formulaire">Commentaire :<br>
-                    <textarea name="message" rows="5" required></textarea>
+                    <textarea name="Message" rows="5" required></textarea>
                 </div>
                 <div class="champ-formulaire">E-mail (facultatif) :<br>
                     <input type="email" name="email">
@@ -88,24 +88,24 @@
             <input type="hidden" name="access_key" value="abc4d8cb-60ec-43a1-90b7-ebdba3b006a2">
             <input type="hidden" name="from_name" value="Vagabond'Air - Signalement de bug">
 
+            <div class="champ-formulaire">Pseudo / Nom :<br>
+                <input type="text" name="Pseudo" required>
+            </div>
+
             <div class="champ-formulaire">Où est le bug ? :<br>
-                <select name="parcours" required>
+                <select name="Parcours" required>
                     <option value="La forêt à belle vue">La forêt à belle vue</option>
                     <option value="Traducteur">Traducteur</option>
                     <option value="Autre">Autre</option>
                 </select>
             </div>
 
-            <div class="champ-formulaire">Pseudo / Nom :<br>
-                <input type="text" name="pseudo" required>
+            <div class="champ-formulaire">Objet (facultatif) :<br>
+                <input type="text" name="Objet">
             </div>
 
             <div class="champ-formulaire">Description du bug :<br>
-                <textarea name="message" rows="5" required></textarea>
-            </div>
-
-            <div class="champ-formulaire">Objet (facultatif) :<br>
-                <input type="text" name="objet_saisi">
+                <textarea name="Message" rows="5" required></textarea>
             </div>
 
             <div class="champ-formulaire">E-mail (recommandé) <br>
@@ -113,7 +113,7 @@
                 <p><i>Saisissez votre e-mail si vous souhaitez recevoir une réponse. Si vous préférez ne pas le fournir, merci de donner un maximum de détails sur le problème pour m'aider à le corriger.</i></p>
             </div>
 
-            <input type="hidden" name="subject" id="bug-subject">
+            <input type="hidden" name="subject">
 
             <button type="submit">Envoyer</button>
         </form>
