@@ -6,12 +6,8 @@ const SECRET_ADMIN_TOKEN = "154154321564135e1f56ef132e1fs51f3s1g3sf132s41g3s131g
 const SECRET_VIP_TOKEN = "3yHcKBdajH6L23YH6kQd5uVRZaTuXp6QH78a7yjN4EFldOtSxQY6HQngzROv38qkkX6kh4dpyCiQ4JehGQCTeEEJ90RBIDH0VucbRsqZmv5F91lP4";
 const VIP_CONFIGURE = !SECRET_VIP_TOKEN.startsWith("[");
 
-// Configuration des accès par page (par défaut à false pour les VIP)
-const PAGES_PROTEGEES = [
-    { chemin: "/saveur-festivite/",       vip: false },
-    { chemin: "/Promenade/Index.html",    vip: true  },
-    { chemin: "/test/R_Augmentée.html",   vip: false }
-];
+// Les accès VIP par page ne sont PAS écrits ici : ils viennent de la liste
+// PAGES_BETA de beta-tools.js (une seule liste pour la page bêta et le Golem).
 
 // 1. Masquer immédiatement le corps de la page pour éviter tout flash visuel
 (function() {
@@ -40,19 +36,25 @@ function estVip() {
     return (VIP_CONFIGURE && localStorage.getItem("beta_auth") === SECRET_VIP_TOKEN) || estSimulationVip();
 }
 
-function estAutorise() {
+// Compare deux chemins en ignorant majuscules et « index.html » final
+function normaliserChemin(chemin) {
+    return decodeURIComponent(chemin).toLowerCase().replace(/index\.html$/, "");
+}
+
+async function estAutorise() {
     // 1. Vrai Admin pur (sans simulation) -> Accès total
     if (estAdmin()) return true;
 
     // 2. Si on est VIP (ou en simulation VIP) -> On consulte la configuration des pages
     if (estVip()) {
-        const cheminActuel = decodeURIComponent(window.location.pathname).toLowerCase();
-        
-        const pageConfig = PAGES_PROTEGEES.find(p => {
-            const cheminCible = p.chemin.toLowerCase();
-            return cheminActuel === cheminCible || 
-                   cheminActuel === cheminCible.replace("index.html", "");
-        });
+        let pagesBeta = [];
+        try {
+            ({ PAGES_BETA: pagesBeta } = await import("/assets/js/beta-tools.js"));
+        } catch (erreur) {
+            return false; // liste introuvable -> par sécurité, accès refusé
+        }
+        const cheminActuel = normaliserChemin(window.location.pathname);
+        const pageConfig = pagesBeta.find(p => normaliserChemin(p.chemin) === cheminActuel);
 
         // Autorisé UNIQUEMENT si la page est répertoriée et réglée à true
         return pageConfig ? pageConfig.vip === true : false;
@@ -62,12 +64,15 @@ function estAutorise() {
     return false;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    // La page reste cachée pendant la vérification (lecture de la liste dans beta-tools.js)
+    const autorise = await estAutorise();
+
     // Suppression de la règle de masquage
     const styleSecurite = document.getElementById("golem-securite-style");
     if (styleSecurite) styleSecurite.remove();
 
-    if (estAutorise()) {
+    if (autorise) {
         // Accès autorisé : on rend la page visible normalement
         document.body.style.visibility = "visible";
     } else {

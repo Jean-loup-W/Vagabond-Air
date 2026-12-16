@@ -8,10 +8,13 @@ const HASH_MOT_DE_PASSE_ADMIN = "4a371804df0e895dbdb612bc3fc1100c62cde291dbf9989
 const SECRET_VIP_TOKEN = "3yHcKBdajH6L23YH6kQd5uVRZaTuXp6QH78a7yjN4EFldOtSxQY6HQngzROv38qkkX6kh4dpyCiQ4JehGQCTeEEJ90RBIDH0VucbRsqZmv5F91lP4";
 const HASH_MOT_DE_PASSE_VIP = "de5cb8bc262a7fe8b1469ed1cff0d3937952b276226ca8cb8a560ccdb24b8bfe";
 
-const BOUTONS_BETA = [
-    { nom: "Saveur & Festivité", selecteur: 'a[href="/saveur-festivite/"]',    vip: false },
-    { nom: "Promenade champêtre",  selecteur: 'a[href="/Promenade/Index.html"]', vip: true  },
-    { nom: "Réalité Augmentée",  selecteur: 'a[href="/test/R_Augmentée.html"]', vip: false },
+// LISTE UNIQUE des pages bêta : c'est ICI qu'on ouvre une page aux VIP (vip: true).
+// - beta.html : affiche ou cache le bouton de chaque page (lien a[href="chemin"]) ;
+// - guard.js  : vient lire cette liste pour autoriser ou refuser le VIP sur la page.
+export const PAGES_BETA = [
+    { nom: "Saveur & Festivité",  chemin: "/saveur-festivite/",     vip: false },
+    { nom: "Promenade champêtre", chemin: "/Promenade/Index.html",  vip: true  },
+    { nom: "Réalité Augmentée",   chemin: "/test/R_Augmentée.html", vip: false },
 ];
 
 const MESSAGE_AUCUN_ACCES = "Vous n'avez pas encore d'accès, rien n'a été mis pour le moment.";
@@ -62,8 +65,8 @@ function appliquerAccesVip() {
 
     let boutonsVisibles = 0;
 
-    BOUTONS_BETA.forEach((b) => {
-        const element = contenu.querySelector(b.selecteur);
+    PAGES_BETA.forEach((b) => {
+        const element = contenu.querySelector(`a[href="${b.chemin}"]`);
         if (!element) return;
 
         if (b.vip) {
