@@ -101,9 +101,40 @@ function cleStorage(parcours) {
     return `vagabond-air-${parcours}`;
 }
 
+// ---------------------------------------------------------------------
+//  ACCÈS PROTÉGÉS À LA SAUVEGARDE (localStorage)
+//  Sur iPhone, « Bloquer tous les cookies » (Safari), la navigation privée
+//  ou certaines applis (scanner de QR code…) interdisent le localStorage :
+//  y toucher provoque une erreur qui bloquait le jeu (ex. : rien ne
+//  s'affichait quand on avait tout juste). Ici, si c'est interdit, on
+//  continue simplement SANS sauvegarde.
+// ---------------------------------------------------------------------
+export function stockageLire(cle) {
+    try { return localStorage.getItem(cle); } catch (e) { return null; }
+}
+
+export function stockageEcrire(cle, valeur) {
+    try { localStorage.setItem(cle, valeur); } catch (e) { /* sauvegarde impossible */ }
+}
+
+export function stockageEffacer(cle) {
+    try { localStorage.removeItem(cle); } catch (e) { /* rien à effacer */ }
+}
+
+export function stockageDisponible() {
+    try {
+        localStorage.setItem('vagabond-air-test', '1');
+        localStorage.removeItem('vagabond-air-test');
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
 function lireSauvegarde(config) {
-    const brut = localStorage.getItem(cleStorage(config.parcours));
-    return brut ? JSON.parse(brut) : null;
+    const brut = stockageLire(cleStorage(config.parcours));
+    if (!brut) return null;
+    try { return JSON.parse(brut); } catch (e) { return null; } // sauvegarde abîmée -> ignorée
 }
 
 /**
@@ -112,7 +143,7 @@ function lireSauvegarde(config) {
  */
 export function restaurerReponses(config) {
     const sauvegarde = lireSauvegarde(config);
-    if (!sauvegarde) return;
+    if (!sauvegarde || !sauvegarde.reponses) return;
 
     Object.entries(sauvegarde.reponses).forEach(([id, valeur]) => {
         if (Array.isArray(valeur)) return;
@@ -149,7 +180,7 @@ export function activerSauvegardeAutomatique(config) {
         });
 
         const etapeActive = document.querySelector('.etape.active');
-        localStorage.setItem(cle, JSON.stringify({
+        stockageEcrire(cle, JSON.stringify({
             reponses,
             etape: etapeActive ? etapeActive.id.replace('etape', '') : null,
         }));
@@ -164,7 +195,7 @@ export function activerSauvegardeAutomatique(config) {
 }
 
 export function effacerSauvegarde(config) {
-    localStorage.removeItem(cleStorage(config.parcours));
+    stockageEffacer(cleStorage(config.parcours));
 }
 
 // Exposé sur window pour les formulaires générés dynamiquement

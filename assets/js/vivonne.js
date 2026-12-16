@@ -1,5 +1,5 @@
 import { suivant } from './core.js';
-import { verifierAventure, activerSauvegardeAutomatique } from './adventure.js';
+import { verifierAventure, activerSauvegardeAutomatique, stockageDisponible } from './adventure.js';
 
 const config = {
     parcours: "Vivonne",
@@ -84,6 +84,7 @@ function toutJuste() {
 function migrerSauvegardeQuestions() {
     const cleSauvegarde = 'vagabond-air-Vivonne';
     const cleMigration = `${cleSauvegarde}-questions-v2`;
+    if (!stockageDisponible()) return; // sauvegarde interdite (ex. cookies bloqués sur iPhone) : rien à migrer
     if (localStorage.getItem(cleMigration)) return;
 
     const sauvegardeBrute = localStorage.getItem(cleSauvegarde);
