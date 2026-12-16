@@ -571,6 +571,38 @@ summary {
     margin: 6px 0;
 }
 
+/* COMPTEUR DE CARACTÈRES : « 12/15 » en bas à gauche des champs [data-max] (core.js). */
+.compteur-caracteres {
+    display: block;
+    text-align: left;
+    font-size: 0.8em;
+    font-weight: normal;
+    color: #777;
+    margin: -2px 0 4px 4px;
+}
+
+/* Limite dépassée : compteur et bordure du champ en rouge. */
+.compteur-caracteres.trop-long {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.champ-trop-long {
+    border-color: #d32f2f !important;
+}
+
+/* Bouton Envoyer grisé tant qu'un champ dépasse sa limite.
+   « html body » : passe aussi devant les couleurs forcées des thèmes (themes.css). */
+html body button.envoi-bloque[type="submit"],
+html body button.envoi-bloque[type="submit"]:hover {
+    box-shadow: none;
+    background-color: #b0b0b0 !important;
+    color: #f2f2f2 !important;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+}
+
 /* NOTIFICATION GPS : petit message fixe, centré en bas de l'écran après une copie. */
 .notification-copie {
     position: fixed;

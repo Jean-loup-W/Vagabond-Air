@@ -84,7 +84,7 @@
         <input type="hidden" name="from_name" value="Vagabond'Air - Signalement de bug">
 
         <div class="zone-reponse">Pseudo / Nom :<br>
-            <input type="text" name="Pseudo" required style="width: 100%; box-sizing: border-box; margin: 6px 0;">
+            <input type="text" name="Pseudo" data-max="15" required style="width: 100%; box-sizing: border-box; margin: 6px 0;">
         </div>
 
         <div class="zone-reponse">Où est le bug ? :<br>
@@ -95,15 +95,15 @@
         </div>
 
         <div class="zone-reponse">Objet (facultatif) :<br>
-            <input type="text" name="Objet" style="width: 100%; box-sizing: border-box; margin: 6px 0;">
+            <input type="text" name="Objet" data-max="60" style="width: 100%; box-sizing: border-box; margin: 6px 0;">
         </div>
 
         <div class="zone-reponse">Description du bug :<br>
-            <textarea name="Message" rows="5" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ccc; font-size: 16px; font-family: inherit; box-sizing: border-box; margin: 6px 0;" required></textarea>
+            <textarea name="Message" data-max="1000" rows="5" style="width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ccc; font-size: 16px; font-family: inherit; box-sizing: border-box; margin: 6px 0;" required></textarea>
         </div>
 
         <div class="zone-reponse">E-mail (facultatif) :<br>
-            <input type="email" name="email" style="width: 100%; box-sizing: border-box; margin: 6px 0;">
+            <input type="email" name="email" data-max="100" style="width: 100%; box-sizing: border-box; margin: 6px 0;">
         </div>
 
         <!-- Champ caché construit dynamiquement avant l'envoi -->

@@ -1,4 +1,4 @@
-import { suivant } from './core.js';
+import { suivant, activerCompteurs } from './core.js';
 
 const ACCESS_KEY = 'abc4d8cb-60ec-43a1-90b7-ebdba3b006a2';
 
@@ -77,14 +77,14 @@ function afficherVictoire(config) {
                 <input type="hidden" name="from_name" value="Vagabond'Air - Commentaire">
                 <input type="hidden" name="subject">
                 <div class="champ-formulaire">Pseudo :<br>
-                    <input type="text" name="Pseudo" required>
+                    <input type="text" name="Pseudo" data-max="15" required>
                 </div>
                 <input type="hidden" name="Parcours" value="${config.parcours}">
                 <div class="champ-formulaire">Commentaire :<br>
-                    <textarea name="Message" rows="5" required></textarea>
+                    <textarea name="Message" data-max="1000" rows="5" required></textarea>
                 </div>
                 <div class="champ-formulaire">E-mail (facultatif) :<br>
-                    <input type="email" name="email">
+                    <input type="email" name="email" data-max="100">
                 </div>
                 <button type="submit">Envoyer</button>
             </form>
@@ -92,6 +92,7 @@ function afficherVictoire(config) {
         </div> <a href="/" class="btn-link btn-accueil">Accueil</a> `;
 
     document.body.appendChild(ecran);
+    activerCompteurs(ecran);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
 }

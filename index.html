@@ -90,7 +90,7 @@
                 <input type="hidden" name="from_name" value="Vagabond'Air - Commentaire">
                 <input type="hidden" name="subject">
                 <div class="champ-formulaire">Pseudo :<br>
-                    <input type="text" name="Pseudo" required>
+                    <input type="text" name="Pseudo" data-max="15" required>
                 </div>
                 <div class="champ-formulaire">Experience :<br>
                     <select name="Parcours" required>
@@ -101,10 +101,10 @@
                     </select>
                 </div>
                 <div class="champ-formulaire">Commentaire :<br>
-                    <textarea name="Message" rows="5" required></textarea>
+                    <textarea name="Message" data-max="1000" rows="5" required></textarea>
                 </div>
                 <div class="champ-formulaire">E-mail (facultatif) :<br>
-                    <input type="email" name="email">
+                    <input type="email" name="email" data-max="100">
                 </div>
                 <button type="submit">Envoyer</button>
             </form>
@@ -119,7 +119,7 @@
             <input type="hidden" name="from_name" value="Vagabond'Air - Signalement de bug">
 
             <div class="champ-formulaire">Pseudo / Nom :<br>
-                <input type="text" name="Pseudo" required>
+                <input type="text" name="Pseudo" data-max="15" required>
             </div>
 
             <div class="champ-formulaire">Où est le bug ? :<br>
@@ -132,15 +132,15 @@
             </div>
 
             <div class="champ-formulaire">Objet (facultatif) :<br>
-                <input type="text" name="Objet">
+                <input type="text" name="Objet" data-max="60">
             </div>
 
             <div class="champ-formulaire">Description du bug :<br>
-                <textarea name="Message" rows="5" required></textarea>
+                <textarea name="Message" data-max="1000" rows="5" required></textarea>
             </div>
 
             <div class="champ-formulaire">E-mail (recommandé) <br>
-                <input type="email" name="email">
+                <input type="email" name="email" data-max="100">
                 <p><i>Saisissez votre e-mail si vous souhaitez recevoir une réponse. Si vous préférer ne pas le fournir, merci de donner un maximum de détails sur le problème pour m'aider à le corriger.</i></p>
             </div>
 
