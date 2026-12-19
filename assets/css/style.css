@@ -1011,23 +1011,41 @@ input[type="checkbox"]:hover {
 }
 
 /* Bouton "À propos", affiché à son emplacement dans le contenu de la page. */
+/* Bouton « À propos » (accueil) : style explorateur, couleur parchemin et bordure brune comme le logo.
+   La version de Noël est dans themes.css. */
 .btn-propos {
-    display: inline-block;
-    background-color: #2b7bbd;
-    color: #ffffff;
-    border: 1px solid #194468;
-    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fffaf0;
+    color: #5d3a1a;
+    border: 2px solid #8b5e34;
+    padding: 10px 22px;
     font-size: 16px;
-    border-radius: 5px;
+    font-weight: bold;
+    border-radius: 30px;
+    box-shadow: 0 4px 0 #8b5e34;
     text-decoration: none;
-    transition: opacity 180ms ease, transform 180ms ease;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
-/* Micro-animation : le bouton devient plus visible et se soulève légèrement. */
+/* Petite carte devant le texte (pas pendant le thème de Noël, qui a sa propre décoration). */
+body:not(.theme-noel) .btn-propos::before {
+    content: "🗺️";
+}
+
+/* Micro-animation : le bouton se soulève légèrement et se colore un peu. */
 .btn-propos:hover,
 .btn-propos:focus-visible {
-    opacity: 1;
+    background-color: #f6e7c8;
     transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8b5e34;
+}
+
+/* Effet d'appui au clic. */
+.btn-propos:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8b5e34;
 }
 
 @media (prefers-reduced-motion: reduce) {
